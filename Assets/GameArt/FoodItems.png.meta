@@ -1,0 +1,760 @@
+fileFormatVersion: 2
+guid: d053624128f10dc438559d022dd4eb61
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8641362637897242260
+    second: FoodItems_0
+  - first:
+      213: -6492253285241865695
+    second: FoodItems_1
+  - first:
+      213: -3894653018804448616
+    second: FoodItems_2
+  - first:
+      213: -6810658255692552333
+    second: FoodItems_3
+  - first:
+      213: 5757128578688370561
+    second: FoodItems_4
+  - first:
+      213: -2754095829206866363
+    second: FoodItems_5
+  - first:
+      213: 8462238779503204040
+    second: FoodItems_6
+  - first:
+      213: -6434008352054616354
+    second: FoodItems_7
+  - first:
+      213: 3525021471115561396
+    second: FoodItems_8
+  - first:
+      213: -5676865068328355389
+    second: FoodItems_9
+  - first:
+      213: 2788774897312026254
+    second: FoodItems_10
+  - first:
+      213: -8676095487425339294
+    second: FoodItems_11
+  - first:
+      213: -2826567574010591084
+    second: FoodItems_12
+  - first:
+      213: 4099945462719276918
+    second: FoodItems_13
+  - first:
+      213: -3940911019392853400
+    second: FoodItems_14
+  - first:
+      213: -8021829117393720084
+    second: FoodItems_15
+  - first:
+      213: 8889810336226103617
+    second: FoodItems_16
+  - first:
+      213: 8920857760506282394
+    second: FoodItems_17
+  - first:
+      213: -9106698181272262705
+    second: FoodItems_18
+  - first:
+      213: 325205816233163811
+    second: FoodItems_19
+  - first:
+      213: -6340499620902279704
+    second: FoodItems_20
+  - first:
+      213: -1587159473852938825
+    second: FoodItems_21
+  - first:
+      213: -3634396311029531817
+    second: FoodItems_22
+  - first:
+      213: -4474318432146712960
+    second: FoodItems_23
+  - first:
+      213: 7318925457935976259
+    second: FoodItems_24
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FoodItems_0
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 460
+        width: 126
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c696dc8f676b31880800000000000000
+      internalID: -8641362637897242260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_1
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 575
+        width: 21
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12abb45d802e6e5a0800000000000000
+      internalID: -6492253285241865695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_2
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 460
+        width: 103
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89212c2d6b963f9c0800000000000000
+      internalID: -3894653018804448616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_3
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 453
+        width: 125
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3772dde966eab71a0800000000000000
+      internalID: -6810658255692552333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_4
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 465
+        width: 74
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18748f290fd65ef40800000000000000
+      internalID: 5757128578688370561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_5
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 470
+        width: 105
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5466db66f6c77c9d0800000000000000
+      internalID: -2754095829206866363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_6
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 458
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c6d2d8c559ef6570800000000000000
+      internalID: 8462238779503204040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_7
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 310
+        width: 125
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ede53ed1e7fc5b6a0800000000000000
+      internalID: -6434008352054616354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_8
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 425
+        width: 21
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b9c7730a546be030800000000000000
+      internalID: 3525021471115561396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_9
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 310
+        width: 113
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c9f6743c49b731b0800000000000000
+      internalID: -5676865068328355389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_10
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 315
+        width: 89
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8e4fc85ef7b3b620800000000000000
+      internalID: 2788774897312026254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_11
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 310
+        width: 102
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 260a4a24f11589780800000000000000
+      internalID: -8676095487425339294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_12
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 310
+        width: 102
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 498067964c306c8d0800000000000000
+      internalID: -2826567574010591084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_13
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 154
+        width: 125
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6776bd70daee5e830800000000000000
+      internalID: 4099945462719276918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_14
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 274
+        width: 24
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86a9aa5ce421f49c0800000000000000
+      internalID: -3940911019392853400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_15
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 161
+        width: 125
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cecacd05becbca090800000000000000
+      internalID: -8021829117393720084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_16
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 161
+        width: 100
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1415a5b8663fe5b70800000000000000
+      internalID: 8889810336226103617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_17
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 178
+        width: 150
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9183c25ed04dcb70800000000000000
+      internalID: 8920857760506282394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_18
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 165
+        width: 114
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc72294e0428e9180800000000000000
+      internalID: -9106698181272262705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_19
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 16
+        width: 102
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32cf77387fc538400800000000000000
+      internalID: 325205816233163811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_20
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 5
+        width: 100
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e5ee9d20350208a0800000000000000
+      internalID: -6340499620902279704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_21
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 11
+        width: 125
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b5891f1ed649f9e0800000000000000
+      internalID: -1587159473852938825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_22
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 126
+        width: 20
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75b381c9fc7009dc0800000000000000
+      internalID: -3634396311029531817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_23
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 28
+        width: 125
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08699e7871708e1c0800000000000000
+      internalID: -4474318432146712960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FoodItems_24
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 16
+        width: 125
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34746d93deb029560800000000000000
+      internalID: 7318925457935976259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 48f5a1e82dca2a94ba2295d516f02a48
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      FoodItems_18: -9106698181272262705
+      FoodItems_11: -8676095487425339294
+      FoodItems_22: -3634396311029531817
+      FoodItems_9: -5676865068328355389
+      FoodItems_17: 8920857760506282394
+      FoodItems_8: 3525021471115561396
+      FoodItems_13: 4099945462719276918
+      FoodItems_6: 8462238779503204040
+      FoodItems_7: -6434008352054616354
+      FoodItems_16: 8889810336226103617
+      FoodItems_23: -4474318432146712960
+      FoodItems_3: -6810658255692552333
+      FoodItems_5: -2754095829206866363
+      FoodItems_24: 7318925457935976259
+      FoodItems_1: -6492253285241865695
+      FoodItems_12: -2826567574010591084
+      FoodItems_14: -3940911019392853400
+      FoodItems_20: -6340499620902279704
+      FoodItems_21: -1587159473852938825
+      FoodItems_19: 325205816233163811
+      FoodItems_0: -8641362637897242260
+      FoodItems_4: 5757128578688370561
+      FoodItems_2: -3894653018804448616
+      FoodItems_15: -8021829117393720084
+      FoodItems_10: 2788774897312026254
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

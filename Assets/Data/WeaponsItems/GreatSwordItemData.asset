@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34dce2c4575feb14f957945a2231f76d, type: 3}
+  m_Name: GreatSwordItemData
+  m_EditorClassIdentifier: 
+  <slotType>k__BackingField: 1
+  <currentLevel>k__BackingField: 1
+  <stateTypesResistance>k__BackingField: 0
+  <itemType>k__BackingField: 2
+  <ammoType>k__BackingField: 0
+  <itemTextType>k__BackingField: 0
+  <elementalEffect>k__BackingField: 0
+  <arrowUses>k__BackingField: 0
+  <weaponType>k__BackingField: 4
+  <weaponCategories>k__BackingField: 2
+  <amount>k__BackingField: 1
+  <ammoAmount>k__BackingField: 0
+  <_shopCost>k__BackingField: 1200
+  <_attackSpeed>k__BackingField: 0.8
+  <_minDamageVal>k__BackingField: 16
+  <_maxDamageVal>k__BackingField: 22
+  <_weaponAttackRange>k__BackingField: 1.5
+  <_weaponMeleeAttackRange>k__BackingField: 0
+  <_itemFoodVal>k__BackingField: 0
+  <_itemFireRateVal>k__BackingField: 0
+  <_countDownLength>k__BackingField: 0
+  <_attackPriority>k__BackingField: 0
+  <_attackKnockback>k__BackingField: 0
+  <_projectileCount>k__BackingField: 0
+  <_projectileSpeed>k__BackingField: 0
+  <_range>k__BackingField: 0
+  <_isEdible>k__BackingField: 0
+  <_canBeEaten>k__BackingField: 0
+  <_readyToEat>k__BackingField: 0
+  <_canbeCooked>k__BackingField: 0
+  <_IsFrozen>k__BackingField: 0
+  <_IsGoneOff>k__BackingField: 0
+  <_canReload>k__BackingField: 0
+  <canBeUsedInToolBar>k__BackingField: 1
+  <_isProjectileAttack>k__BackingField: 0
+  <_canDefend>k__BackingField: 1
+  <_canAttack>k__BackingField: 1
+  <_canDamage>k__BackingField: 1
+  <_isAttacking>k__BackingField: 0
+  <_isOverHeating>k__BackingField: 0
+  <_isExplosive>k__BackingField: 0
+  <itemDmageReduction>k__BackingField: 0
+  <_textMeshProUGUI>k__BackingField: {fileID: 0}
+  <GameObjectToInstantiate>k__BackingField: {fileID: 2144293338467583519, guid: 5c90f71b54c225642ab75427464d3690,
+    type: 3}

@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - UsableItem
+  - FoodItem
+  - Shop
+  - Enemy
+  - Obstacles
+  - Collision
+  - Buuny
+  - Animal
+  - Decor
+  - Arrow
+  - MenuManager
+  - InventoryPickUpItem
+  - ElementalEffect
+  - Boss
+  - Throwable
+  - Platform
+  - DamageTile
+  - BossLever
+  - BossBarTag
+  - Weapon
+  - Gun
+  - PlayerCam
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - Damageble
+  - Player
+  - Obstacles
+  - UsableObject
+  - Projectile
+  - Enemy
+  - Carryable
+  - Creatures
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Background
+    uniqueID: 2282070385
+    locked: 0
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Caves
+    uniqueID: 1473177799
+    locked: 0
+  - name: Lights
+    uniqueID: 4056070651
+    locked: 0
+  - name: GameObjects
+    uniqueID: 1290320587
+    locked: 0
+  - name: Player
+    uniqueID: 4018349629
+    locked: 0
+  - name: UI
+    uniqueID: 4281869025
+    locked: 0
+  - name: BackgroundTreea
+    uniqueID: 74759347
+    locked: 0
+  - name: PassiveObjects
+    uniqueID: 116007961
+    locked: 0
+  - name: Interactible
+    uniqueID: 1128003405
+    locked: 0
+  - name: Tiles
+    uniqueID: 1555521789
+    locked: 0
