@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Laois
@@ -8,14 +6,14 @@ namespace Laois
     {
         Rigidbody2D rigidbody2D;
         bool jumped = false;
-        float jumpForceX = 5.0f, jumpForceY = 5.0f;
+        float jumpForceX = 3.0f, jumpForceY = 4.0f;
         
 
         //OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
         override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
             EnemySimpleController enemySimpleController = animator.GetComponent<EnemySimpleController>();
-            if (enemySimpleController != null)
+            if (enemySimpleController != null && enemySimpleController.GetCanMove())
             {
                 Vector2 directionToPlayer = (GameReferences.Instance.Player.transform.position - animator.transform.position).normalized;
                 rigidbody2D = animator.GetComponent<Rigidbody2D>();

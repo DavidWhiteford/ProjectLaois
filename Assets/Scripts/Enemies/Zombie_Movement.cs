@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using Laois;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -31,28 +33,29 @@ public class Zombie_Movement : StateMachineBehaviour
             return;
         }
 
-        zombieController.LookAtPlayer();
+        EnemySimpleAnimationController enemySimpleAnimationController = animator.GetComponent<EnemySimpleAnimationController>();
+        if (enemySimpleAnimationController)
+        {
+            enemySimpleAnimationController.FlipSprite();
+        }
         zombieController.UpdateRaycastOrigins();
-        Vector2 targetPos = new Vector2(playerTransform.position.x, rigidbody2D.position.y);
-        Vector2 newPos = Vector2.MoveTowards(rigidbody2D.position, targetPos, speed * Time.fixedDeltaTime);
 
         float distance = Vector3.Distance(playerTransform.position,rigidbody2D.position);
 
         if (distance >= chaseRange)
         {
-           rigidbody2D.MovePosition(newPos);
+            float moveDir = math.sign(playerTransform.position.x - rigidbody2D.position.x);
+            rigidbody2D.velocity = new Vector2(moveDir * speed, rigidbody2D.velocity.y);
         }
-        else if (distance <= chaseRange ||
-            zombieController.IsHittingWall())
+        else if (distance <= chaseRange)
         {
-            rigidbody2D.velocity = Vector2.zero;
+            rigidbody2D.velocity = new Vector2(0, rigidbody2D.velocity.y);
             animator.SetBool("Idle", true);
         }
 
         if (zombieController.IsHittingWall())
         {
-            rigidbody2D.velocity = Vector2.zero;
-            animator.SetBool("Idle", true);
+            animator.SetTrigger("Jump");
         }
     }
 

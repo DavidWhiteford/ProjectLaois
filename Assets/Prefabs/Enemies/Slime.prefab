@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4331324297593099329}
   - component: {fileID: 4331324297593099335}
-  - component: {fileID: 4331324297593099334}
   - component: {fileID: 4331324297593099333}
   - component: {fileID: 4331324297593099332}
   - component: {fileID: 4331324297593099339}
@@ -20,6 +19,7 @@ GameObject:
   - component: {fileID: 555575350845334686}
   - component: {fileID: 4331324297593099450}
   - component: {fileID: 5465626539044630032}
+  - component: {fileID: 3948440278398849530}
   m_Layer: 12
   m_Name: Slime
   m_TagString: Enemy
@@ -34,14 +34,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4331324297593099336}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
   m_LocalPosition: {x: 384.38, y: 0.1, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!114 &4331324297593099335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73,14 +73,12 @@ MonoBehaviour:
   knockBackFromRight: 0
   isGrounded: 0
   moveEnemy: 0
-  isFlipped: 0
   facingLeft: 1
   isBeingKnockedBack: 0
   velocity: {x: 0, y: 0, z: 0}
   currentTargetVelX: 0
   offset: {x: 0, y: 0, z: 0}
   healthComponent: {fileID: 4331324297593099332}
-  player: {fileID: 0}
   attackRange: 5
   enemyAttackComponent: {fileID: 4331324297593099333}
   attackKnockback: {fileID: 0}
@@ -90,21 +88,6 @@ MonoBehaviour:
   _currentTime: 5
   _cooldownRate: 0.04
   enemyType: 3
---- !u!114 &4331324297593099334
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4331324297593099336}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68ef791d538bd4544b01534dfc92d792, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isBeingKnockedBacked: 0
-  MoveScript: {fileID: 0}
-  KnockbackAnimationTriggerString: Knockback
 --- !u!114 &4331324297593099333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,6 +100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2161c80fc583ac45a8b2c5a3622183e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EnemyDataSO: {fileID: 0}
   arrows: []
   elementalEffect: 0
   _currentAttackLeftPos: {fileID: 0}
@@ -331,3 +315,20 @@ MonoBehaviour:
   isBeingKnockedBacked: 0
   MoveScript: {fileID: 0}
   KnockbackAnimationTriggerString: Knockback
+--- !u!114 &3948440278398849530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4331324297593099336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 781e899a781957a4db62423740a7d8cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stretchAmount: 1.3
+  squishAmount: 0.7
+  stretchDuration: 0.1
+  squishDuration: 0.1
+  recoverDuration: 0.2

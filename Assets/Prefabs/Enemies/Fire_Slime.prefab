@@ -4822,7 +4822,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6854184572466628538}
   - component: {fileID: 6854184572466628540}
-  - component: {fileID: 6854184572466628541}
   - component: {fileID: 6854184572466628542}
   - component: {fileID: 6854184572466628543}
   - component: {fileID: 6854184572466628528}
@@ -4832,7 +4831,7 @@ GameObject:
   - component: {fileID: 7255524241313986406}
   - component: {fileID: 7255524241313986405}
   - component: {fileID: 6053521015408815244}
-  - component: {fileID: 8316633927490901517}
+  - component: {fileID: 6692866099527984457}
   m_Layer: 12
   m_Name: Fire_Slime
   m_TagString: Enemy
@@ -4847,7 +4846,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6854184572466628531}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
   m_LocalPosition: {x: -44.184204, y: 14.219693, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4855,7 +4854,7 @@ Transform:
   - {fileID: 2108618304383403865}
   m_Father: {fileID: 0}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!114 &6854184572466628540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4887,14 +4886,12 @@ MonoBehaviour:
   knockBackFromRight: 0
   isGrounded: 0
   moveEnemy: 0
-  isFlipped: 0
   facingLeft: 1
   isBeingKnockedBack: 0
   velocity: {x: 0, y: 0, z: 0}
   currentTargetVelX: 0
   offset: {x: 0, y: 0, z: 0}
   healthComponent: {fileID: 6854184572466628543}
-  player: {fileID: 0}
   attackRange: 5
   enemyAttackComponent: {fileID: 6854184572466628542}
   attackKnockback: {fileID: 0}
@@ -4904,21 +4901,6 @@ MonoBehaviour:
   _currentTime: 5
   _cooldownRate: 0.04
   enemyType: 3
---- !u!114 &6854184572466628541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6854184572466628531}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68ef791d538bd4544b01534dfc92d792, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isBeingKnockedBacked: 0
-  MoveScript: {fileID: 0}
-  KnockbackAnimationTriggerString: Knockback
 --- !u!114 &6854184572466628542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5146,7 +5128,7 @@ MonoBehaviour:
   isBeingKnockedBacked: 0
   MoveScript: {fileID: 0}
   KnockbackAnimationTriggerString: Knockback
---- !u!114 &8316633927490901517
+--- !u!114 &6692866099527984457
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 9011004784671852976}
   - component: {fileID: 9011004784671852977}
   - component: {fileID: 4627530303184250454}
+  - component: {fileID: -8928006716002383269}
   m_Layer: 12
   m_Name: IceGolam
   m_TagString: Enemy
@@ -61,7 +62,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9011004784671852974}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
   m_LocalPosition: {x: 54.38, y: -8.31, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
@@ -70,7 +71,7 @@ Transform:
   - {fileID: 6038613682859868433}
   m_Father: {fileID: 0}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!61 &9011004784671852983
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -145,6 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2161c80fc583ac45a8b2c5a3622183e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EnemyDataSO: {fileID: 0}
   arrows: []
   elementalEffect: 2
   _currentAttackLeftPos: {fileID: 9011004783240040347}
@@ -155,7 +157,6 @@ MonoBehaviour:
   isDefence: 0
   _animator: {fileID: 0}
   laserLine: {fileID: 0}
-  elementalEffects: {fileID: 0}
   LaunchingForce: 2
   directionX: 0
   clampOffset: 4
@@ -173,13 +174,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68ef791d538bd4544b01534dfc92d792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  knockBackForce: 6
-  knockBackForceSmall: 0
-  knockBackCount: 0
-  knockBackTime: 0.2
-  canMove: 1
-  knockBackFromRight: 0
-  knockBackStarted: 0
+  isBeingKnockedBacked: 0
+  MoveScript: {fileID: 0}
+  KnockbackAnimationTriggerString: IsBeingKnockedBack
 --- !u!50 &9011004784671852976
 Rigidbody2D:
   serializedVersion: 4
@@ -213,6 +210,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f856e18a0f3e2e429f5686efac45f67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  groundLayermask:
+    serializedVersion: 2
+    m_Bits: 0
   jumpHeight: 4
   timeToJumpApex: 0.4
   knockBackForce: 0
@@ -229,7 +229,6 @@ MonoBehaviour:
   knockBackFromRight: 0
   isGrounded: 0
   moveEnemy: 0
-  isFlipped: 0
   facingLeft: 1
   isBeingKnockedBack: 0
   velocity: {x: 0, y: 0, z: 0}
@@ -243,7 +242,6 @@ MonoBehaviour:
   moneyComponent: {fileID: 0}
   player: {fileID: 0}
   enemyAttackComponent: {fileID: 0}
-  enemyAttackKnockback: {fileID: 0}
 --- !u!114 &4627530303184250454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257,6 +255,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lootLevel: 1
+--- !u!114 &-8928006716002383269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9011004784671852974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 781e899a781957a4db62423740a7d8cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stretchAmount: 1.3
+  squishAmount: 0.7
+  stretchDuration: 0.1
+  squishDuration: 0.1
+  recoverDuration: 0.2
 --- !u!1001 &8963346875625291652
 PrefabInstance:
   m_ObjectHideFlags: 0

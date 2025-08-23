@@ -6,17 +6,26 @@ namespace Laois
 {
     public class Enemy_Jump : StateMachineBehaviour
     {
-        private float jumpForce = 0.0f;
-        private float forwardForce = 0.0f;
+        float jumpForce = 0.0f;
+        float forwardForce = 0.0f;
 
-        private bool jumped = false;
+        Rigidbody2D rigidbody2D;
+
 
         // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
         override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
-            jumped = false;
+            if(rigidbody2D == null)
+            {
+                rigidbody2D = animator.gameObject.GetComponent<Rigidbody2D>();
+            }
 
-            EnemyAttackComponent attackComponent = animator.gameObject.GetComponent<EnemyAttackComponent>();
+            if(rigidbody2D != null)
+            {
+                rigidbody2D.velocity = new Vector2(rigidbody2D.velocity.x, 0.0f);
+
+                rigidbody2D.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            }
         }
 
         // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks

@@ -33,7 +33,6 @@ public class AttackComponent : MonoBehaviour
     bool attackStarted = false;
     bool isDefending = false;
     bool isMouseHeld = false;
-
     bool canUpdateComboCount = false;
     bool canDoAttackDamage = false;
     bool canAttack = true;
@@ -80,8 +79,8 @@ public class AttackComponent : MonoBehaviour
 
     public void SetWeaponType()
     {
-        Debug.Log("Inside the Event handler");
-
+         Debug.Log("Inside the Event handler");
+        
         _currentAttackData = toolbarManager.GetCurrentItemAttackData();
         GameObject Gun = toolbarManager.GetItemSelected().GetInstantiatedGameObject();
         if (Gun != null)
@@ -591,7 +590,6 @@ public class AttackComponent : MonoBehaviour
             }
         }
     }
-
 
     void NormalMeleeAttack(Collider2D enemyHitCollider)
     {

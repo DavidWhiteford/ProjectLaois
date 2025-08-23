@@ -30,6 +30,7 @@ public class EnemySimpleController : EnemyController
     public Camera _camera;
 
     public bool isMoveable = true;
+    bool canMove = true;
 
     public float _timeCooldown = 5.0f;
     public float _currentTime = 5.0f;
@@ -39,6 +40,16 @@ public class EnemySimpleController : EnemyController
    
     public GlobalHelpers.EnemyType enemyType = GlobalHelpers.EnemyType.none;
 
+    public void SetCanMove(bool canMove)
+    {
+        this.canMove = canMove;
+    }
+
+    public bool GetCanMove()
+    {
+        return this.canMove;
+    }
+
     // Update is called once per frame
     private void Start()
     {
@@ -47,7 +58,6 @@ public class EnemySimpleController : EnemyController
         originalTargetVelocity = targetVelocityX;
         isGrounded = false;
         moveEnemy = false;
-        isFlipped = false;
         facingLeft = true;
         jumpVel = 5.0f;
         jumpHeight = 4;
@@ -68,70 +78,73 @@ public class EnemySimpleController : EnemyController
         {
             Debug.LogError("Simple Enemy: " + this.gameObject.name + " has a type of none");
         }
-        
-        if(enemyType == EnemyType.slim || enemyType == EnemyType.beetle || enemyType == EnemyType.iceGolem)
+
+        if ((healthComponent.GetIsAlive()))
         {
-            if (isMoveable)
+            if (enemyType == EnemyType.slim || enemyType == EnemyType.beetle || enemyType == EnemyType.iceGolem)
             {
-                Animator animator = GetComponent<Animator>();
-                if (animator != null)
+                if (isMoveable)
                 {
-                    if (GameReferences.Instance.PlayerClass != null)
+                    Animator animator = GetComponent<Animator>();
+                    if (animator != null)
                     {
-                        ShouldChasePlayer(animator);
+                        if (GameReferences.Instance.PlayerClass != null)
+                        {
+                            ShouldChasePlayer(animator);
+                        }
+                    }
+
+                    if (IsHittingWall())
+                    {
+                        velocity = Vector3.zero;
+                    }
+                    if (isGrounded)
+                    {
+                        velocity.y = 0;
                     }
                 }
 
-                if (IsHittingWall())
-                {
-                    velocity = Vector3.zero;
-                }
-                if (isGrounded)
-                {
-                    velocity.y = 0;
-                }
+                CheckIfGrounded();
+
             }
-
-            CheckIfGrounded();
-
-        }
-        else if(enemyType == EnemyType.spiker)
-        {
-            bool canDefend = false;
-
-            EnemyAttackComponent attackComponent = gameObject.GetComponent<EnemyAttackComponent>();
-            if (attackComponent != null)
+            else if (enemyType == EnemyType.spiker)
             {
-                if (!attackComponent.GetIsDefence())
+                bool canDefend = false;
+
+                EnemyAttackComponent attackComponent = gameObject.GetComponent<EnemyAttackComponent>();
+                if (attackComponent != null)
                 {
-                    if (DoCooldown(true))
+                    if (!attackComponent.GetIsDefence())
                     {
-                        canDefend = true;
+                        if (DoCooldown(true))
+                        {
+                            canDefend = true;
+                        }
+                    }
+
+                    Rigidbody2D rigidbody2D = GetComponent<Rigidbody2D>();
+                    if (rigidbody2D != null)
+                    {
+                        if (Vector2.Distance(GameReferences.Instance.Player.transform.position,
+                            rigidbody2D.position) < attackRange)
+                        {
+                            SetDefenceMode(true);
+                        }
+                    }
+
+                    if (!attackComponent.GetIsDefence())
+                    {
+                        SetDefenceMode(false);
                     }
                 }
 
-                Rigidbody2D rigidbody2D = GetComponent<Rigidbody2D>();
-                if (rigidbody2D != null)
-                {
-                    if (Vector2.Distance(GameReferences.Instance.Player.transform.position,
-                        rigidbody2D.position) < attackRange)
-                    {
-                        SetDefenceMode(true);
-                    }
-                }
-
-                if (!attackComponent.GetIsDefence())
-                {
-                    SetDefenceMode(false);
-                }
             }
+            CheckIsDead();
 
-        }
-        CheckIsDead();
-
-        if (_camera != null)
-        {
-            healthComponent.KillDeadPlayer(_camera);
+            if (_camera != null)
+            {
+                healthComponent.KillDeadPlayer(_camera);
+            }
         }
     }
 
@@ -198,35 +211,6 @@ public class EnemySimpleController : EnemyController
             }
         }
     }
-
-    public void LookAtPlayer()
-    {
-        EnemyAttackComponent attackComponent = GetComponent<EnemyAttackComponent>();
-        if (attackComponent != null)
-        {
-            if (GameReferences.Instance.PlayerClass != null)
-            {
-                if (spriteRenderer != null)
-                {
-                    if (transform.position.x > GameReferences.Instance.Player.transform.position.x)
-                    {
-                        currentTargetVelX = -targetVelocityX;
-                        spriteRenderer.flipX = false;
-                        facingLeft = true;
-                        offset = new Vector3(10, 0, 0);
-                    }
-                    else if (transform.position.x < GameReferences.Instance.Player.transform.position.x)
-                    {
-                        currentTargetVelX = targetVelocityX;
-                        spriteRenderer.flipX = true;
-                        facingLeft = false;
-                        offset = new Vector3(-10, 0, 0);
-                    }
-                }
-            }
-        }
-    }
-
     public void SetDefenceMode(bool t_isInDefenceMode)
     {
         Animator animator = GetComponent<Animator>();

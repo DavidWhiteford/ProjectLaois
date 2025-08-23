@@ -35,7 +35,7 @@ public class SkeletonController : EnemyController
         originalTargetVelocity = targetVelocityX;
         isGrounded = false;
         moveEnemy = false;
-        isFlipped = false;
+        //isFlipped = false;
         facingLeft = true;
         isBeingKnockedBack = false;
 

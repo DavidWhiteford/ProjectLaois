@@ -258,3 +258,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c0c7801f99fa224b9948c4997ee595a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shrinkDuration: 2

@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 4719297335157747193}
   - component: {fileID: 232387579487835428}
   - component: {fileID: 2469842958289002509}
+  - component: {fileID: 2772849294811770063}
   m_Layer: 12
   m_Name: FlyingEye
   m_TagString: Enemy
@@ -35,14 +36,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4719297335157747195}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
   m_LocalPosition: {x: -4.54, y: 14.25, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!212 &4719297335157747182
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -227,6 +228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2161c80fc583ac45a8b2c5a3622183e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EnemyDataSO: {fileID: 0}
   arrows: []
   elementalEffect: 0
   _currentAttackLeftPos: {fileID: 0}
@@ -290,7 +292,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84c37bf9ec498e24db83e474778f1a69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTrans: {fileID: 0}
   scale: 5
   aiPath: {fileID: 4719297335157747184}
 --- !u!95 &4719297335157747193
@@ -341,3 +342,20 @@ MonoBehaviour:
   isBeingKnockedBacked: 0
   MoveScript: {fileID: 0}
   KnockbackAnimationTriggerString: Knockback
+--- !u!114 &2772849294811770063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4719297335157747195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 781e899a781957a4db62423740a7d8cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stretchAmount: 1.3
+  squishAmount: 0.7
+  stretchDuration: 0.1
+  squishDuration: 0.1
+  recoverDuration: 0.2

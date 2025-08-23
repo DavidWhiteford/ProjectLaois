@@ -47,7 +47,6 @@ public class ZombieController : EnemyController
     {
         angleIncrease = fov / losRayCount;
         isGrounded = false;
-        isFlipped = false;
         facingLeft = true;
 
         jumpHeight = 4;
@@ -164,29 +163,29 @@ public class ZombieController : EnemyController
         }
     }
 
-    public void LookAtPlayer()
-    {
-        if (player != null)
-        {
-            Vector3 flipped = transform.localScale;
-            flipped.z *= -1.0f;
+    //public void LookAtPlayer()
+    //{
+    //    if (player != null)
+    //    {
+    //        Vector3 flipped = transform.localScale;
+    //        flipped.z *= -1.0f;
 
-            if (transform.position.x > player.position.x && isFlipped)
-            {
-                transform.localScale = flipped;
-                transform.Rotate(0.0f, 180.0f, 0.0f);
-                isFlipped = false;
-                facingLeft = true;
-            }
-            else if (transform.position.x < player.position.x && !isFlipped)
-            {
-                transform.localScale = flipped;
-                transform.Rotate(0.0f, 180.0f, 0.0f);
-                isFlipped = true;
-                facingLeft = false;
-            }
-        }
-    }
+    //        if (transform.position.x > player.position.x && isFlipped)
+    //        {
+    //            transform.localScale = flipped;
+    //            transform.Rotate(0.0f, 180.0f, 0.0f);
+    //            isFlipped = false;
+    //            facingLeft = true;
+    //        }
+    //        else if (transform.position.x < player.position.x && !isFlipped)
+    //        {
+    //            transform.localScale = flipped;
+    //            transform.Rotate(0.0f, 180.0f, 0.0f);
+    //            isFlipped = true;
+    //            facingLeft = false;
+    //        }
+    //    }
+    //}
 
     public void UpdateRaycastOrigins()
     {

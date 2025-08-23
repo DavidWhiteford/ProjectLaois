@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Laois;
 
 public class HealthComponent : MonoBehaviour
 {
@@ -585,6 +586,7 @@ public class HealthComponent : MonoBehaviour
             Plane[] planes = GeometryUtility.CalculateFrustumPlanes(camera);
             if(!GeometryUtility.TestPlanesAABB(planes, GetComponent<BoxCollider2D>().bounds) && isInDeathAnim)
             {
+                GameReferences.Instance.UnRegisterEnemies(this.gameObject);
                 Destroy(this.gameObject);
             }
         }

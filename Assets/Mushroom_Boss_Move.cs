@@ -23,7 +23,7 @@ public class Mushroom_Boss_Move : StateMachineBehaviour
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        zombieBossController.LookAtPlayer();
+        //zombieBossController.LookAtPlayer();
         zombieBossController.UpdateRaycastOrigins();
         Vector2 targetPos = new Vector2(playerTransform.position.x, rigidbody2D.position.y);
         Vector2 newPos = Vector2.MoveTowards(rigidbody2D.position, targetPos, speed * Time.fixedDeltaTime);

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Microsoft.Cci;
 using UnityEngine;
 
 namespace Laois
@@ -15,27 +16,51 @@ namespace Laois
         private Vector3 originalScale;
         private bool isAnimating;
 
+        bool isLeft = false;
+        bool inCave = false;
+
+        private Rigidbody2D rigidbody2D;
+
+        public bool GetIsLeft()
+        {
+            return isLeft;
+        }
+
+        public bool GetInCave()
+        {
+            return inCave;
+        }
+
         void Start()
         {
             originalScale = transform.localScale;
+            rigidbody2D = GetComponent<Rigidbody2D>();
         }
 
         public void OnJump()
         {
             if (!isAnimating)
+            {
                 StartCoroutine(AnimateSquashAndStretch(
                     new Vector3(originalScale.x * 0.8f, originalScale.y * stretchAmount, originalScale.z),
                     stretchDuration
                 ));
+
+                FlipSprite();
+            }
         }
 
         public void OnLand()
         {
             if (!isAnimating)
+            {
                 StartCoroutine(AnimateSquashAndStretch(
                     new Vector3(originalScale.x * 1.2f, originalScale.y * squishAmount, originalScale.z),
                     squishDuration
                 ));
+
+                FlipSprite();
+            }
         }
 
         private IEnumerator AnimateSquashAndStretch(Vector3 targetScale, float deformDuration)
@@ -62,6 +87,29 @@ namespace Laois
             }
             transform.localScale = originalScale;
             isAnimating = false;
+        }
+
+        public void FlipSprite()
+        {
+            float flipThreshold = 0.1f;
+
+            if (rigidbody2D.velocity.x > flipThreshold && isLeft)
+            {
+                Flip();
+            }
+            else if (rigidbody2D.velocity.x < -flipThreshold && !isLeft)
+            {
+                Flip();
+            }
+        }
+
+        void Flip()
+        {
+            isLeft = !isLeft;
+
+            Vector3 currentPlayerRotation = transform.eulerAngles;
+            currentPlayerRotation.y += 180.0f;
+            transform.eulerAngles = currentPlayerRotation;
         }
     }
 }

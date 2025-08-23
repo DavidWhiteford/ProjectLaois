@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Laois;
 using UnityEngine;
 
 public class SkeletonMovement : StateMachineBehaviour
@@ -25,7 +26,13 @@ public class SkeletonMovement : StateMachineBehaviour
         {
             skeletonController.LookAtPlayer();
         }
-                
+
+        EnemySimpleAnimationController enemySimpleAnimationController = animator.GetComponent<EnemySimpleAnimationController>();
+        if (enemySimpleAnimationController)
+        {
+            enemySimpleAnimationController.FlipSprite();
+        }
+
         if (Vector2.Distance(player.position, rigidbody2D.position) < skeletonController.attackRange
             && !skeletonController.isBeingKnockedBack
             && skeletonController.enemyAttackComponent.GetCanAttack(GlobalHelpers.AttackTypes.Projectile))

@@ -22,7 +22,6 @@ public class EnemyController : MonoBehaviour
     public bool knockBackFromRight;
     public bool isGrounded = false;
     public bool moveEnemy = false;
-    public bool isFlipped = false;
     public bool facingLeft = true;
     public bool isBeingKnockedBack = false;
 
