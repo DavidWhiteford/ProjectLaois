@@ -43,7 +43,7 @@ namespace Laois
 
         int GetEnemiesSpawned()
         {
-            return GameReferences.Instance.Enemies.Count;
+            return GameReferences.Instance.GetEnemiesCount(); 
         }
 
         void SpawnEntityOutsideCamera()
@@ -69,9 +69,9 @@ namespace Laois
 
             entitySpawnPos = SnapToGround(entitySpawnPos);
 
-            GameObject EntitySpawned = Instantiate(entityGameObjectToSpawn, entitySpawnPos, Quaternion.identity, 
+            GameObject EntitySpawned = Instantiate(entityGameObjectToSpawn, entitySpawnPos, entityGameObjectToSpawn.transform.rotation, 
                 GameReferences.Instance.EnemyParentGameObject.transform);
-            GameReferences.Instance.RegisterEnemies(EntitySpawned);
+            GameReferences.Instance.RegisterEnemies();
         }
 
         Vector2 SnapToGround(Vector2 entitySpawnPos)

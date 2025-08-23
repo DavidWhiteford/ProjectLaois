@@ -16,7 +16,7 @@ namespace Laois
         public GameObject Camera => camera;
         public GameObject EnemyParentGameObject => enemyParentGameObject;
 
-        public List<GameObject> Enemies => new List<GameObject>();
+        int enemiesCount = 0;
 
         public Player PlayerClass => player.GetComponent<Player>();
         public Camera CameraClass => camera.GetComponent<Camera>();
@@ -33,14 +33,19 @@ namespace Laois
             DontDestroyOnLoad(gameObject); 
         }
 
-        public void RegisterEnemies(GameObject gameObject)
+        public int GetEnemiesCount()
         {
-            Enemies.Add(gameObject);
+            return enemiesCount;
         }
 
-        public void UnRegisterEnemies(GameObject gameObject)
+        public void RegisterEnemies()
         {
-            Enemies.Remove(gameObject);
+            enemiesCount = EnemyParentGameObject.transform.childCount;
+        }
+
+        public void UnRegisterEnemies()
+        {
+            enemiesCount = EnemyParentGameObject.transform.childCount;
         }
     }
 }

@@ -586,7 +586,7 @@ public class HealthComponent : MonoBehaviour
             Plane[] planes = GeometryUtility.CalculateFrustumPlanes(camera);
             if(!GeometryUtility.TestPlanesAABB(planes, GetComponent<BoxCollider2D>().bounds) && isInDeathAnim)
             {
-                GameReferences.Instance.UnRegisterEnemies(this.gameObject);
+                GameReferences.Instance.UnRegisterEnemies();
                 Destroy(this.gameObject);
             }
         }

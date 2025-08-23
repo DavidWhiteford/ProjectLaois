@@ -18,11 +18,11 @@ public class EnemyController : MonoBehaviour
     public float enragedTargetVelocity;
 
     public LayerMask obstacleMask;
+    public LayerMask playerMask;
 
     public bool knockBackFromRight;
     public bool isGrounded = false;
     public bool moveEnemy = false;
-    public bool facingLeft = true;
     public bool isBeingKnockedBack = false;
 
     public Vector3 velocity;
@@ -42,7 +42,7 @@ public class EnemyController : MonoBehaviour
         targetVelocityX = originalTargetVelocity;
     }
 
-    public bool IsHittingWall()
+    public virtual bool IsHittingWall()
     {
         float extraLength = 0.1f;
         BoxCollider2D boxCollider = GetComponent<BoxCollider2D>();

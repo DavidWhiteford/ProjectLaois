@@ -16,6 +16,7 @@ public class EnemyAttackComponent : MonoBehaviour
     [SerializeField] GlobalHelpers.ElementalEffects elementalEffect = GlobalHelpers.ElementalEffects.None;
     GlobalHelpers.AttackData meleeAttackData = null;
 
+
     GameObject _arrow;
 
     float _healthDamage = 5.0f;
@@ -681,7 +682,7 @@ public class EnemyAttackComponent : MonoBehaviour
     {
         Transform playerTrans = GameReferences.Instance.Player.transform;
         Player player = playerTrans.gameObject.GetComponent<Player>();
-        SkeletonController skeletonController = GetComponent<SkeletonController>();
+        EnemySimpleAnimationController enemySimpleAnimationController = GetComponent<EnemySimpleAnimationController>();
 
         if (_currentSkeletonController == null)
         {
@@ -692,14 +693,16 @@ public class EnemyAttackComponent : MonoBehaviour
 
         Vector2 dir = new Vector2(playerPos.x, playerPos.y) - bowPos;
         GameObject arrowSpawned = Instantiate(_arrow, _currentAttackLeftPos.position, _currentAttackLeftPos.rotation);
-
-        if (skeletonController.facingLeft)
+        if (enemySimpleAnimationController != null)
         {
-            directionX = -10;
-        }
-        else
-        {
-            directionX = 10;
+            if (enemySimpleAnimationController.GetIsLeft())
+            {
+                directionX = -10;
+            }
+            else
+            {
+                directionX = 10;
+            }
         }
 
         Projectile arrowScript = arrowSpawned.GetComponent<Projectile>();

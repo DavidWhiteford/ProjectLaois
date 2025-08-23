@@ -16,7 +16,7 @@ namespace Laois
         private Vector3 originalScale;
         private bool isAnimating;
 
-        bool isLeft = false;
+        public bool isLeft = false;
         bool inCave = false;
 
         private Rigidbody2D rigidbody2D;

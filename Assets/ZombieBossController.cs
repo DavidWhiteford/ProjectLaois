@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Laois;
 using Unity.VisualScripting;
 using UnityEngine;
 using static GlobalHelpers;
@@ -11,6 +12,7 @@ public class ZombieBossController : EnemyController
     public Vector3 offset = new Vector3(0, 0, 0);
 
     HealthComponent healthComponent;
+    EnemySimpleAnimationController enemySimpleAnimationController;
 
     Transform player;
 
@@ -46,8 +48,6 @@ public class ZombieBossController : EnemyController
     {
         angleIncrease = fov / losRayCount;
         isGrounded = false;
-       //isFlipped = false;
-        facingLeft = true;
 
         jumpHeight = 4;
         timeToJumpApex = .4f;
@@ -64,6 +64,8 @@ public class ZombieBossController : EnemyController
         enemyAttackComponent = GetComponent<EnemyAttackComponent>();
         healthComponent = GetComponent<HealthComponent>();
         attackKnockback = GetComponent<AttackKnockback>();
+        enemySimpleAnimationController = GetComponent<EnemySimpleAnimationController>();
+
         CalculateRaySpacing();
     }
 
@@ -78,9 +80,9 @@ public class ZombieBossController : EnemyController
         //}
     }
 
-    public bool IsHittingWall()
+    public override bool IsHittingWall()
     {
-        float directionX = facingLeft ? -1 : 1;
+        float directionX = enemySimpleAnimationController.GetIsLeft() ? -1 : 1;
         float rayLength = 0.1f;
 
         for (int i = 0; i < horRayCount; i++)

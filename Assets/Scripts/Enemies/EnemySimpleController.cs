@@ -58,7 +58,6 @@ public class EnemySimpleController : EnemyController
         originalTargetVelocity = targetVelocityX;
         isGrounded = false;
         moveEnemy = false;
-        facingLeft = true;
         jumpVel = 5.0f;
         jumpHeight = 4;
         timeToJumpApex = .4f;

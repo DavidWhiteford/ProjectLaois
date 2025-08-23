@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Laois;
 using UnityEngine;
 using UnityEngine.Windows;
 
@@ -10,10 +11,9 @@ public class ZombieController : EnemyController
     public Vector3 offset = new Vector3(0, 0, 0);
 
     HealthComponent healthComponent;
+    EnemySimpleAnimationController enemySimpleAnimationController;
 
     Transform player;
-
-    EnemyAttackComponent enemyAttackComponent;
 
     Camera _camera;
 
@@ -47,7 +47,6 @@ public class ZombieController : EnemyController
     {
         angleIncrease = fov / losRayCount;
         isGrounded = false;
-        facingLeft = true;
 
         jumpHeight = 4;
         timeToJumpApex = .4f;
@@ -61,13 +60,16 @@ public class ZombieController : EnemyController
         }
 
         rb = GetComponent<Rigidbody2D>();
-        enemyAttackComponent = GetComponent<EnemyAttackComponent>();
+      
         healthComponent = GetComponent<HealthComponent>();
+        enemySimpleAnimationController = GetComponent<EnemySimpleAnimationController>();
         CalculateRaySpacing();
     }
 
     private void Update()
     {
+        UpdateRaycastOrigins();
+
         Animator animator = GetComponent<Animator>();
         if (animator)
         {
@@ -88,10 +90,10 @@ public class ZombieController : EnemyController
         }
     }
 
-    public bool IsHittingWall()
+    public override bool IsHittingWall()
     {
-        float directionX = facingLeft ? -1 : 1;
-        float rayLength = 0.2f;
+        float directionX = enemySimpleAnimationController.GetIsLeft() ? -1 : 1;
+        float rayLength = 1.5f;
 
         for (int i = 0; i < horRayCount; i++)
         {
@@ -111,7 +113,7 @@ public class ZombieController : EnemyController
 
     public bool CanSeePlayer()
     {
-        float directionX = facingLeft ? -1 : 1;
+        float directionX = enemySimpleAnimationController.GetIsLeft() ? -1 : 1;
 
         //Collider2D[] rangeCheck = Physics2D.OverlapCircleAll(transform.position, 6.0f, PlayerlayerMask);
         //if(rangeCheck.Length > 0)
@@ -162,30 +164,6 @@ public class ZombieController : EnemyController
             }
         }
     }
-
-    //public void LookAtPlayer()
-    //{
-    //    if (player != null)
-    //    {
-    //        Vector3 flipped = transform.localScale;
-    //        flipped.z *= -1.0f;
-
-    //        if (transform.position.x > player.position.x && isFlipped)
-    //        {
-    //            transform.localScale = flipped;
-    //            transform.Rotate(0.0f, 180.0f, 0.0f);
-    //            isFlipped = false;
-    //            facingLeft = true;
-    //        }
-    //        else if (transform.position.x < player.position.x && !isFlipped)
-    //        {
-    //            transform.localScale = flipped;
-    //            transform.Rotate(0.0f, 180.0f, 0.0f);
-    //            isFlipped = true;
-    //            facingLeft = false;
-    //        }
-    //    }
-    //}
 
     public void UpdateRaycastOrigins()
     {

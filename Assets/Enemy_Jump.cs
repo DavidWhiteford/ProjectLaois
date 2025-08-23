@@ -6,8 +6,8 @@ namespace Laois
 {
     public class Enemy_Jump : StateMachineBehaviour
     {
-        float jumpForce = 0.0f;
-        float forwardForce = 0.0f;
+        float jumpForce = 12.0f;
+        float forwardForce = 5.0f;
 
         Rigidbody2D rigidbody2D;
 
@@ -15,6 +15,7 @@ namespace Laois
         // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
         override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
+            animator.SetBool("IsOnGround", false);
             if(rigidbody2D == null)
             {
                 rigidbody2D = animator.gameObject.GetComponent<Rigidbody2D>();
@@ -24,7 +25,10 @@ namespace Laois
             {
                 rigidbody2D.velocity = new Vector2(rigidbody2D.velocity.x, 0.0f);
 
-                rigidbody2D.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                float moveDir = Mathf.Sign(rigidbody2D.velocity.x);
+                Vector2 jumpInpulse = new Vector2(moveDir * forwardForce, jumpForce);
+
+                rigidbody2D.AddForce(jumpInpulse, ForceMode2D.Impulse);
             }
         }
 
@@ -33,23 +37,5 @@ namespace Laois
         {
             
         }
-
-        // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
-        //override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-        //{
-        //    
-        //}
-
-        // OnStateMove is called right after Animator.OnAnimatorMove()
-        //override public void OnStateMove(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-        //{
-        //    // Implement code that processes and affects root motion
-        //}
-
-        // OnStateIK is called right after Animator.OnAnimatorIK()
-        //override public void OnStateIK(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-        //{
-        //    // Implement code that sets up animation IK (inverse kinematics)
-        //}
     }
 }

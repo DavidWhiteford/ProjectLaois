@@ -38,7 +38,6 @@ public class Zombie_Movement : StateMachineBehaviour
         {
             enemySimpleAnimationController.FlipSprite();
         }
-        zombieController.UpdateRaycastOrigins();
 
         float distance = Vector3.Distance(playerTransform.position,rigidbody2D.position);
 

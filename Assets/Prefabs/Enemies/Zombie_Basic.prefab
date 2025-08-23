@@ -216,7 +216,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 8.32
+  m_GravityScale: 2
   m_Material: {fileID: 0}
   m_Interpolate: 0
   m_SleepingMode: 1
@@ -250,10 +250,12 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 512
+  playerMask:
+    serializedVersion: 2
+    m_Bits: 0
   knockBackFromRight: 0
   isGrounded: 0
   moveEnemy: 0
-  facingLeft: 1
   isBeingKnockedBack: 0
   velocity: {x: 0, y: 0, z: 0}
   PlayerlayerMask:
@@ -327,6 +329,7 @@ MonoBehaviour:
   stretchDuration: 0.1
   squishDuration: 0.1
   recoverDuration: 0.2
+  isLeft: 0
 --- !u!1 &6896897459030014023
 GameObject:
   m_ObjectHideFlags: 0

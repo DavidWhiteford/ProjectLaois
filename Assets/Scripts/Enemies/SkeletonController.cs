@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Laois;
 using UnityEngine;
 
 public class SkeletonController : EnemyController
@@ -33,10 +34,9 @@ public class SkeletonController : EnemyController
     {
         targetVelocityX = 6.0f;
         originalTargetVelocity = targetVelocityX;
+
         isGrounded = false;
         moveEnemy = false;
-        //isFlipped = false;
-        facingLeft = true;
         isBeingKnockedBack = false;
 
         jumpHeight = 4;
@@ -46,6 +46,7 @@ public class SkeletonController : EnemyController
 
         player = GameObject.FindGameObjectWithTag("Player").transform;
         spriteRenderer = GetComponent<SpriteRenderer>();
+
         if (player != null)
         {
             Physics2D.IgnoreCollision(player.GetComponent<BoxCollider2D>(), GetComponent<BoxCollider2D>());
@@ -199,31 +200,31 @@ public class SkeletonController : EnemyController
         }
     }
 
-    public void LookAtPlayer()
-    {
-        EnemyAttackComponent attackComponent = GetComponent<EnemyAttackComponent>();
-        if (attackComponent != null)
-        {
-            if (player != null)
-            {
-                if (spriteRenderer != null)
-                {
-                    if (transform.position.x > player.position.x)
-                    {
-                        currentTargetVelX = -targetVelocityX;
-                        spriteRenderer.flipX = false;
-                        facingLeft = true;
-                    }
-                    else if(transform.position.x < player.position.x)
-                    {
-                        currentTargetVelX = targetVelocityX;
-                        spriteRenderer.flipX = true;
-                        facingLeft = false;
-                    }
-                }
-            }
-        }
-    }
+    //public void LookAtPlayer()
+    //{
+    //    EnemyAttackComponent attackComponent = GetComponent<EnemyAttackComponent>();
+    //    if (attackComponent != null)
+    //    {
+    //        if (player != null)
+    //        {
+    //            if (spriteRenderer != null)
+    //            {
+    //                if (transform.position.x > player.position.x)
+    //                {
+    //                    currentTargetVelX = -targetVelocityX;
+    //                    spriteRenderer.flipX = false;
+    //                    facingLeft = true;
+    //                }
+    //                else if(transform.position.x < player.position.x)
+    //                {
+    //                    currentTargetVelX = targetVelocityX;
+    //                    spriteRenderer.flipX = true;
+    //                    facingLeft = false;
+    //                }
+    //            }
+    //        }
+    //    }
+    //}
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
