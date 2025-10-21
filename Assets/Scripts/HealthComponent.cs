@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Laois;
+using System;
 
 public class HealthComponent : MonoBehaviour
 {
     Animator animator;
+
+    public event EventHandler OnDeathEventHandler;
 
     public float _staggerValue;
     public float _healthVal;
@@ -32,7 +35,7 @@ public class HealthComponent : MonoBehaviour
     public bool isEnraged;
 
     public bool isInDeathAnim;
-    public HealthBar healthBar = null;
+    public SliderBar healthBar = null;
 
     [SerializeField]GlobalHelpers.ArmourStates armourStates;
     GlobalHelpers.ResistancesStateValues resistancesStateValues;
@@ -60,6 +63,8 @@ public class HealthComponent : MonoBehaviour
 
     private void Start()
     {
+        OnDeathEventHandler += HealthComponent_OnDeathEventHandler;
+
         animator = GetComponent<Animator>();
         
         _staggerTimeCooldown = 50.0f;
@@ -89,9 +94,14 @@ public class HealthComponent : MonoBehaviour
 
         if (healthBar != null)
         {
-            healthBar.SetMaxHealth((int)_maxHealth);
+            healthBar.SetMaxSlider((int)_maxHealth);
         }
         
+    }
+
+    private void HealthComponent_OnDeathEventHandler(object sender, EventArgs e)
+    {
+        animator.SetBool("IsDead", true);
     }
 
     public void ResetHealth()
@@ -99,7 +109,7 @@ public class HealthComponent : MonoBehaviour
         _healthVal = 100.0f;
         SetIsAlive();
         animator.SetBool("IsAlive", true);
-        healthBar.SetHealth((int)_maxHealth);
+        healthBar.SetSlider((int)_maxHealth);
     }
 
 
@@ -116,10 +126,6 @@ public class HealthComponent : MonoBehaviour
         if(_isAlive)
         {
             SetIsAlive();
-        }
-        if(!GetIsAlive())
-        {
-            animator.SetBool("IsDead", true);
         }
 
         if(_healthVal > _maxHealth)
@@ -164,7 +170,6 @@ public class HealthComponent : MonoBehaviour
         _spriteRenderer.material = _originalMat;
         flashRoutine = null;
     }
-
 
     public bool GetIsAlive()
     {
@@ -285,7 +290,7 @@ public class HealthComponent : MonoBehaviour
         }
         if (healthBar != null)
         {
-            healthBar.SetHealth((int)_healthVal);
+            healthBar.SetSlider((int)_healthVal);
         }
     }
 
@@ -293,7 +298,7 @@ public class HealthComponent : MonoBehaviour
     {
         if (_healthVal < _minHealth)
         {
-           _isAlive = false;
+            OnDeathEventHandler?.Invoke(this, EventArgs.Empty);
         }
         else
         {
@@ -338,7 +343,7 @@ public class HealthComponent : MonoBehaviour
                 DoDamageFlash();
                 if (healthBar != null)
                 {
-                    healthBar.SetHealth((int)_healthVal);
+                    healthBar.SetSlider((int)_healthVal);
                 }
             }
         }
@@ -354,7 +359,7 @@ public class HealthComponent : MonoBehaviour
             Instantiate(Assets.Instance.healEffect, transform.position, Quaternion.identity);
             if (healthBar != null)
             {
-                healthBar.SetHealth((int)_healthVal);
+                healthBar.SetSlider((int)_healthVal);
             }
         }
     }
@@ -379,7 +384,7 @@ public class HealthComponent : MonoBehaviour
                     Instantiate(Assets.Instance.bloodEffect, transform.position, Quaternion.identity);
                     if (healthBar != null)
                     {
-                        healthBar.SetHealth((int)_healthVal);
+                        healthBar.SetSlider((int)_healthVal);
                     }
                 }
             }
@@ -396,7 +401,7 @@ public class HealthComponent : MonoBehaviour
             Instantiate(Assets.Instance.healEffect, transform.position, Quaternion.identity);
             if (healthBar != null)
             {
-                healthBar.SetHealth((int)_healthVal);
+                healthBar.SetSlider((int)_healthVal);
             }
         }
     }
@@ -424,7 +429,7 @@ public class HealthComponent : MonoBehaviour
                     Instantiate(Assets.Instance.bloodEffect, transform.position, Quaternion.identity);
                     if (healthBar != null)
                     {
-                        healthBar.SetHealth((int)_healthVal);
+                        healthBar.SetSlider((int)_healthVal);
                     }
                 }
             }
@@ -453,7 +458,7 @@ public class HealthComponent : MonoBehaviour
                     Instantiate(Assets.Instance.bloodEffect, transform.position, Quaternion.identity);
                     if (healthBar != null)
                     {
-                        healthBar.SetHealth((int)_healthVal);
+                        healthBar.SetSlider((int)_healthVal);
                     }
                 }
             }
@@ -482,7 +487,7 @@ public class HealthComponent : MonoBehaviour
                     Instantiate(Assets.Instance.bloodEffect, transform.position, Quaternion.identity);
                     if (healthBar != null)
                     {
-                        healthBar.SetHealth((int)_healthVal);
+                        healthBar.SetSlider((int)_healthVal);
                     }
                 }
             }
@@ -516,7 +521,7 @@ public class HealthComponent : MonoBehaviour
                     Instantiate(Assets.Instance.bloodEffect, transform.position, Quaternion.identity);
                     if (healthBar != null)
                     {
-                        healthBar.SetHealth((int)_healthVal);
+                        healthBar.SetSlider((int)_healthVal);
                     }
                 }
             }
@@ -548,8 +553,9 @@ public class HealthComponent : MonoBehaviour
                 Instantiate(Assets.Instance.bloodEffect, transform.position, Quaternion.identity);
                 if (healthBar != null)
                 {
-                    healthBar.SetHealth((int)_healthVal);
+                    healthBar.SetSlider((int)_healthVal);
                 }
+                _canTakeDamage = false;
             }
         }
         SetIsEnraged();
@@ -569,7 +575,7 @@ public class HealthComponent : MonoBehaviour
                     Instantiate(Assets.Instance.bloodEffect, transform.position, Quaternion.identity);
                     if (healthBar != null)
                     {
-                        healthBar.SetHealth((int)_healthVal);
+                        healthBar.SetSlider((int)_healthVal);
                     }
                 }
             }
@@ -586,7 +592,7 @@ public class HealthComponent : MonoBehaviour
             Plane[] planes = GeometryUtility.CalculateFrustumPlanes(camera);
             if(!GeometryUtility.TestPlanesAABB(planes, GetComponent<BoxCollider2D>().bounds) && isInDeathAnim)
             {
-                GameReferences.Instance.UnRegisterEnemies();
+                GameReferences.GameReferencesInstance.UnRegisterEnemies();
                 Destroy(this.gameObject);
             }
         }
@@ -604,7 +610,7 @@ public class HealthComponent : MonoBehaviour
                 _healthVal -= _fallingDamageVal;
                 if (healthBar != null)
                 {
-                    healthBar.SetHealth((int)_healthVal);
+                    healthBar.SetSlider((int)_healthVal);
                 }
             }
         }

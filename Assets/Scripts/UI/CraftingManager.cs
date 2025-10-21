@@ -46,7 +46,7 @@ public class CraftingManager : MonoBehaviour
     public void RestartLevel()
     {
         int respawnCost = 20;
-        MoneyController moneyController = GameReferences.Instance.PlayerClass.GetComponent<MoneyController>();
+        MoneyController moneyController = GameReferences.GameReferencesInstance.PlayerClass.GetComponent<MoneyController>();
         if (moneyController)
         {
             if (moneyController.GetPlayerMoney() >= respawnCost)
@@ -55,18 +55,18 @@ public class CraftingManager : MonoBehaviour
 
                 _deathMenu.SetActive(false);
                 PlayerCheckpointController playerCheckpointController = 
-                    GameReferences.Instance.PlayerClass.GetComponent<PlayerCheckpointController>();
+                    GameReferences.GameReferencesInstance.PlayerClass.GetComponent<PlayerCheckpointController>();
 
                 if (playerCheckpointController != null)
                 {
                     playerCheckpointController.SetPlayerTransformToCheckpointTransform();
                 }
 
-                HealthComponent healthComponent = GameReferences.Instance.PlayerClass.GetComponent<HealthComponent>();
+                HealthComponent healthComponent = GameReferences.GameReferencesInstance.PlayerClass.GetComponent<HealthComponent>();
                 if (healthComponent != null)
                 {
                     healthComponent.ResetHealth();
-                    GameReferences.Instance.PlayerClass.GetComponent<Animator>().SetTrigger("Respawn"); 
+                    GameReferences.GameReferencesInstance.PlayerClass.GetComponent<Animator>().SetTrigger("Respawn"); 
                 }
             }
             else

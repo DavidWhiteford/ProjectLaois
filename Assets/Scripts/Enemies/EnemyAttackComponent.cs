@@ -284,7 +284,7 @@ public class EnemyAttackComponent : MonoBehaviour
         {
             if (elementalEffect != GlobalHelpers.ElementalEffects.None)
             {
-                elementalEffects.ActiveEffectOnObject(GameReferences.Instance.Player, true, elementalEffect);
+                elementalEffects.ActiveEffectOnObject(GameReferences.GameReferencesInstance.Player, true, elementalEffect);
             }
         }
     }
@@ -407,7 +407,7 @@ public class EnemyAttackComponent : MonoBehaviour
                     }
 
                     bool isInRange = false;
-                    float distance = Vector2.Distance(GameReferences.Instance.Player.transform.position,
+                    float distance = Vector2.Distance(GameReferences.GameReferencesInstance.Player.transform.position,
                         GetComponent<Rigidbody2D>().transform.position);
 
                     if (attackData != null)
@@ -501,7 +501,7 @@ public class EnemyAttackComponent : MonoBehaviour
     private void Update()
     {
         AttackController();
-        CloseRangeAttack(GameReferences.Instance.Player);
+        CloseRangeAttack(GameReferences.GameReferencesInstance.Player);
         DoAttackCoolDowns();
     }
 
@@ -567,7 +567,7 @@ public class EnemyAttackComponent : MonoBehaviour
 
     public void CloseRangeAttack(GameObject collidingObject)
     {
-        if (Vector2.Distance(GameReferences.Instance.Player.transform.position, GetComponent<Rigidbody2D>().transform.position) >= meleeAttackData._meleeAttackRange)
+        if (Vector2.Distance(GameReferences.GameReferencesInstance.Player.transform.position, GetComponent<Rigidbody2D>().transform.position) >= meleeAttackData._meleeAttackRange)
         {
             return;
         }
@@ -582,16 +582,16 @@ public class EnemyAttackComponent : MonoBehaviour
 
                 SetElementalEffectActiveOnPlayer();
 
-                if (!GameReferences.Instance.Player.GetComponent<AttackComponent>().GetIsDefending())
+                if (!GameReferences.GameReferencesInstance.Player.GetComponent<AttackComponent>().GetIsDefending())
                 {
-                    HealthComponent playerHealthComponent = GameReferences.Instance.Player.GetComponent<HealthComponent>();
+                    HealthComponent playerHealthComponent = GameReferences.GameReferencesInstance.Player.GetComponent<HealthComponent>();
                     if (playerHealthComponent != null)
                     {
                         if (playerHealthComponent.GetIsAlive())
                         {
                             meleeAttackData.SetCanAttack(false);
                             KnockPlayerBack(collidingObject, meleeAttackData);
-                            GameReferences.Instance.Player.GetComponent<HealthComponent>().DoDamageToHealth(_healthDamage);
+                            GameReferences.GameReferencesInstance.Player.GetComponent<HealthComponent>().DoDamageToHealth(_healthDamage);
                             meleeAttackData.SetIsAttacking(false);
                         }
                     }
@@ -680,7 +680,7 @@ public class EnemyAttackComponent : MonoBehaviour
 
     void ShootArrow()
     {
-        Transform playerTrans = GameReferences.Instance.Player.transform;
+        Transform playerTrans = GameReferences.GameReferencesInstance.Player.transform;
         Player player = playerTrans.gameObject.GetComponent<Player>();
         EnemySimpleAnimationController enemySimpleAnimationController = GetComponent<EnemySimpleAnimationController>();
 
@@ -722,7 +722,7 @@ public class EnemyAttackComponent : MonoBehaviour
 
     public void ShootLaser()
     {
-        Transform playerTrans = GameReferences.Instance.Player.transform;
+        Transform playerTrans = GameReferences.GameReferencesInstance.Player.transform;
         Player player = playerTrans.gameObject.GetComponent<Player>();
         SkeletonController skeletonController = GetComponent<SkeletonController>();
 
@@ -913,16 +913,16 @@ public class EnemyAttackComponent : MonoBehaviour
 
     public void KnockPlayerBack(GameObject playerGameobject, GlobalHelpers.AttackData attackData)
     {
-        GameReferences.Instance.PlayerClass.SetKnockbackStarted(true);
-        GameReferences.Instance.PlayerClass.SetKnockBackVector(attackData._attackKnockback, attackData._attackKnockback);
-        GameReferences.Instance.PlayerClass.knockBackCount = GameReferences.Instance.PlayerClass.knockBackTime;
+        GameReferences.GameReferencesInstance.PlayerClass.SetKnockbackStarted(true);
+        GameReferences.GameReferencesInstance.PlayerClass.SetKnockBackVector(attackData._attackKnockback, attackData._attackKnockback);
+        GameReferences.GameReferencesInstance.PlayerClass.knockBackCount = GameReferences.GameReferencesInstance.PlayerClass.knockBackTime;
         if (playerGameobject.transform.position.x <= transform.position.x)
         {
-            GameReferences.Instance.PlayerClass.knockBackFromRight = true;
+            GameReferences.GameReferencesInstance.PlayerClass.knockBackFromRight = true;
         }
         if (playerGameobject.transform.position.x >= transform.position.x)
         {
-            GameReferences.Instance.PlayerClass.knockBackFromRight = false;
+            GameReferences.GameReferencesInstance.PlayerClass.knockBackFromRight = false;
         }
     }
 

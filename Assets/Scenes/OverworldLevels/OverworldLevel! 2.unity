@@ -1848,12 +1848,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 103131668}
   m_CullTransparentMesh: 1
---- !u!4 &104946991 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-    type: 3}
-  m_PrefabInstance: {fileID: 1038078553}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &107392065
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46306,7 +46300,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1290320587
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -53099,11 +53093,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -53112,11 +53107,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 0}
   itemType: 5
 --- !u!114 &297334459
@@ -53565,28 +53560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 2004376905}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -53798,95 +53772,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a3c91cb7614a33e458284423dafafd30, type: 3}
---- !u!1001 &364159528
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1735275886}
-    m_Modifications:
-    - target: {fileID: 6660792303481367653, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_Name
-      value: SpikeMonster
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367653, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367672, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: _flashMat
-      value: 
-      objectReference: {fileID: 2100000, guid: 1e3591220397af144a86f8a9e2483982, type: 2}
-    - target: {fileID: 6660792303481367672, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: _flashDuration
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367677, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1079618937}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 192.68692
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 12.918839
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a4a45b2e0ade94d49864b8f7160baa6e, type: 3}
 --- !u!1001 &368441098
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54240,11 +54125,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -54253,11 +54139,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 0}
   itemType: 5
 --- !u!114 &391245503
@@ -54816,28 +54702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 2073313042}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -55688,28 +55553,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 785954271}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -58209,11 +58053,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -58222,11 +58067,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 0}
   itemType: 5
 --- !u!114 &611576923
@@ -58817,12 +58662,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 67428136}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &668337106 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4485904005060968842, guid: 00551641298380245a8303ef30aceb38,
-    type: 3}
-  m_PrefabInstance: {fileID: 6362139665364612158}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &670291313
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59006,6 +58845,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemPrefab: {fileID: 0}
+  itemWorldPrefab: {fileID: 0}
+  Basic_Sword: {fileID: 0}
+  SpriteLitDefault2: {fileID: 0}
+  slim: {fileID: 0}
+  fireSlim: {fileID: 0}
+  zombie: {fileID: 0}
+  skeleton: {fileID: 0}
+  spiker: {fileID: 0}
+  eagle: {fileID: 0}
+  flyingeye: {fileID: 0}
+  fireSpiker: {fileID: 0}
+  beetle: {fileID: 0}
+  fireSwordMat: {fileID: 0}
+  airSwordMat: {fileID: 0}
+  waterSwordMat: {fileID: 0}
+  stoneSwordMat: {fileID: 0}
   _GAMESTATUS: 0
   arrowShooter: {fileID: 21300000, guid: c6803a2a3fe7f45e786b788e8ddb6771, type: 3}
   fireballShooter: {fileID: -4075812091847627572, guid: 79fbf1bb9e150f341a8408d8673058b7,
@@ -59024,6 +58879,14 @@ MonoBehaviour:
   poisonArrowItem: {fileID: 970368525, guid: ba00d2cc9cfe3aa4dbabe584112b29a8, type: 3}
   standardArrowItem: {fileID: -1155138427, guid: ba00d2cc9cfe3aa4dbabe584112b29a8,
     type: 3}
+  pistolItem: {fileID: 0}
+  heavyPistolItem: {fileID: 0}
+  machineGunItem: {fileID: 0}
+  shotgunItem: {fileID: 0}
+  revolverItem: {fileID: 0}
+  sniperItem: {fileID: 0}
+  trackerRocketLauncherItem: {fileID: 0}
+  rocketLauncherItem: {fileID: 0}
   NoItem: {fileID: 21300000, guid: 70c500e3f9a702743946d084c36b42c6, type: 3}
   AirResistanceImage: {fileID: 21300000, guid: ffe5c8a9d01df744dbdd657bad5e1717, type: 3}
   WaterResistanceImage: {fileID: 21300000, guid: e9e2d7b8d0d741c48857187a91d61625,
@@ -59043,6 +58906,23 @@ MonoBehaviour:
     type: 3}
   arrowPoisonSprite: {fileID: 21300000, guid: 2d8f57c18ec47464a8f689d656eed4bd, type: 3}
   basicArrowSprite: {fileID: 21300000, guid: be0340faab20e68458505e5fd924fcee, type: 3}
+  plasmaMachineGunRight: {fileID: 0}
+  plasmaMachineGunUp: {fileID: 0}
+  plasmaShotGunRight: {fileID: 0}
+  plasmaShotGunUp: {fileID: 0}
+  lightPistolGunRight: {fileID: 0}
+  lightPistolGunUp: {fileID: 0}
+  heavyPistolGunRight: {fileID: 0}
+  heavyPistolGunUp: {fileID: 0}
+  heavyRevolverGunRight: {fileID: 0}
+  heavyRevolverGunUp: {fileID: 0}
+  heavyPistol: {fileID: 0}
+  lightPistol: {fileID: 0}
+  shotGun: {fileID: 0}
+  plasmaMachineGun: {fileID: 0}
+  rocketLauncherPlasmaGun: {fileID: 0}
+  sniperRifle: {fileID: 0}
+  ironSword: {fileID: 0}
   arrowFireParticles: {fileID: 1803842237990147296, guid: 1259733b149d217409ed7ff36e2788dd,
     type: 3}
   arrowWaterParticles: {fileID: 3434350239688565429, guid: 9a47e6de0128ec44e89644b88a800338,
@@ -59053,6 +58933,13 @@ MonoBehaviour:
     type: 3}
   arrowPoisonParticles: {fileID: 4718531757445344293, guid: 69ed5209f66336047a40742e35a7ffa4,
     type: 3}
+  laserBasic: {fileID: 0}
+  laserFire: {fileID: 0}
+  laserProjectileBasic: {fileID: 0}
+  laserProjectileFire: {fileID: 0}
+  laserProjectileSmall: {fileID: 0}
+  rocketProjectile: {fileID: 0}
+  sniperProjectile: {fileID: 0}
   arrowFire: {fileID: 2267285036807410917, guid: 6f0c8bbaa3aa41c4c9de1a1b67bf0d95,
     type: 3}
   arrowWater: {fileID: 4169498761352685861, guid: d61f11b16f608de409f0b30b52078bed,
@@ -59083,6 +58970,9 @@ MonoBehaviour:
     type: 3}
   bloodEffect: {fileID: 7727788669739066593, guid: e7fa7e1703eb46d43a58a8ae926825d2,
     type: 3}
+  deathEffect: {fileID: 0}
+  laserDeSpawnEffect: {fileID: 0}
+  healEffect: {fileID: 0}
   EmptyString: 
   Defence: Defence
   SpeedDecrease: Speed Decrease
@@ -59148,11 +59038,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -59161,11 +59052,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 0}
   itemType: 5
 --- !u!114 &685300441
@@ -60412,11 +60303,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -60425,11 +60317,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 70953056}
   itemType: 5
 --- !u!1 &786270577 stripped
@@ -60829,11 +60721,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -60842,11 +60735,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 0}
   itemType: 5
 --- !u!114 &811922818
@@ -78277,7 +78170,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1290320587
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 441a2d89600064d4d9ced045b19d0ae6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -78489,7 +78382,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1290320587
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 441a2d89600064d4d9ced045b19d0ae6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -79275,12 +79168,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 16f190a7494763749a8bbab29d47f51d, type: 3}
---- !u!4 &986139578 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6660792303481367679, guid: a4a45b2e0ade94d49864b8f7160baa6e,
-    type: 3}
-  m_PrefabInstance: {fileID: 364159528}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &989547049
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -80495,96 +80382,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1026061727}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1038078553
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1735275886}
-    m_Modifications:
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 370.08005
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.2787733
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633955, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633957, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: attacks.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633957, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: newAttacks.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633957, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: newAttacks.Array.data[0]
-      value: 
-      objectReference: {fileID: 4588071559993593206, guid: 07c810e66f6742d46815d999385cbd8d,
-        type: 3}
-    - target: {fileID: 6896897458664633964, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_Name
-      value: Zombie_Basic
-      objectReference: {fileID: 0}
-    - target: {fileID: 6896897458664633964, guid: b0477038b5334fe48a914fea316ecdf9,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b0477038b5334fe48a914fea316ecdf9, type: 3}
 --- !u!1 &1038342970
 GameObject:
   m_ObjectHideFlags: 0
@@ -80996,7 +80793,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 843637c8a28299c47bc8a4d073e38067, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 0}
   localWaypoints:
   - {x: 0, y: 0, z: 0}
   - {x: 10, y: 0, z: 0}
@@ -81195,7 +80991,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1290320587
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 4
   m_Sprite: {fileID: -363467267491190997, guid: b0abced0ce17e244aaa620e9bd8d355b,
     type: 3}
@@ -81206,7 +81002,7 @@ SpriteRenderer:
   m_Size: {x: 0.42, y: 0.4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1079618936
@@ -81249,7 +81045,6 @@ MonoBehaviour:
   playerEyesLight2DLeft: {fileID: 597879937}
   jumpHeight: 4
   timeToJumpApex: 0.4
-  knockBackForce: 6
   knockBackCount: 0
   knockBackTime: 0.2
   finalMoveSpeed: 0
@@ -81259,7 +81054,6 @@ MonoBehaviour:
   moneyComponent: {fileID: 0}
   isInCave: 0
   knockBackFromRight: 0
-  isLeft: 1
 --- !u!114 &1079618938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81392,31 +81186,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c5c782c2d7c1414c88dc4c669d22d4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackHealthBar: {fileID: 0}
   _attackTimeCountDown: 0
-  _currentComboTime: 0
-  _comboTimerRate: 0
   _attackAnimation: {fileID: 1079618940}
   ammoText: {fileID: 0}
   _currentAttackLeftPos: {fileID: 37000934}
   _currentAttackRightPos: {fileID: 1233984380}
-  _arrow: {fileID: 7875372530135444445, guid: ec12fb7c94db5f046b9a2e2f2d79e64d, type: 3}
-  LaunchingForce: 0
-  _arrowSpawnPos: {fileID: 2052722288}
+  _projectileSpawnPos: {fileID: 0}
   directionX: 0
   _playerCamera: {fileID: 519420031}
   _attackTimeCooldown: 0
   _currentAttackTime: 0
   _attackCooldownRate: 0
   clampOffset: 5
-  attackCombo: 0
-  swordAttackStarted: 0
-  isDefending: 0
-  toolbarManager: {fileID: 1079618945}
-  elementalEffects: {fileID: 1633121513}
+  elementalEffectScript: {fileID: 0}
   arrowSlot: {fileID: 2142900590}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 0
   arrowCount: 0
-  player: {fileID: 0}
-  _currentEquipped: 0
 --- !u!114 &1079618944
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81518,6 +81306,7 @@ MonoBehaviour:
   - {fileID: 5414184691549418994}
   - {fileID: 5414184692080202002}
   - {fileID: 5414184692695171824}
+  _equippedProjectileSlot: {fileID: 0}
   _slotPressed: 0
   _originalImage: {fileID: 0}
   _slotVal: 100
@@ -81525,11 +81314,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -81538,6 +81328,7 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
@@ -81545,11 +81336,12 @@ MonoBehaviour:
   swordItem:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -81558,6 +81350,7 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
@@ -81947,11 +81740,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -81960,11 +81754,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 0}
   itemType: 5
 --- !u!114 &1099618267
@@ -82362,7 +82156,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1290320587
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 3
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -235242,12 +235036,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151834348}
   m_CullTransparentMesh: 0
---- !u!4 &1157812425 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-    type: 3}
-  m_PrefabInstance: {fileID: 8978018425779979450}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1158178848 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5954791159983768646, guid: a3c91cb7614a33e458284423dafafd30,
@@ -237676,11 +237464,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -237689,11 +237478,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 70953056}
   itemType: 5
 --- !u!4 &1273923237 stripped
@@ -292042,11 +291831,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -292055,11 +291845,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 0}
   itemType: 5
 --- !u!114 &1715903877
@@ -292384,13 +292174,7 @@ Transform:
   m_LocalPosition: {x: 1.8, y: -12.17, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 668337106}
-  - {fileID: 8967923912374164737}
-  - {fileID: 986139578}
-  - {fileID: 4053016590397329464}
-  - {fileID: 1157812425}
-  - {fileID: 104946991}
+  m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -295464,11 +295248,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -295477,11 +295262,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 70953056}
   itemType: 5
 --- !u!114 &1853982699
@@ -297830,11 +297615,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -297843,11 +297629,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 70953056}
   itemType: 5
 --- !u!4 &2004806079 stripped
@@ -297980,14 +297766,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   progressionObject: {fileID: 929907777}
-  itemForInventoy: {fileID: 0}
   currentBossLootLevel: 0
-  lootItemType: 11
-  StateTypesResistance: 0
-  elementalEffects: 0
-  arrowUses: 0
   levelType: 1
-  Boss: {fileID: 4053016590397329409}
+  Boss: {fileID: 0}
   healthBar: {fileID: 0}
   gameObjectsActiveOnStagger:
   - {fileID: 3003622016907873973}
@@ -299044,11 +298825,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -299057,11 +298839,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 1079618937}
   effectsInfoPopup: {fileID: 0}
   itemType: 5
 --- !u!114 &2048979616
@@ -299617,11 +299399,12 @@ MonoBehaviour:
   item:
     currentLevel: 0
     itemType: 0
+    ammoType: 0
     itemTextType: 0
-    weaponType: 0
+    AmmoType: 0
     slotType: 0
     amount: 0
-    arrowAmount: 0
+    ammoAmount: 0
     _shopCost: 0
     _itemFoodVal: 0
     _isEdible: 0
@@ -299630,11 +299413,11 @@ MonoBehaviour:
     _canbeCooked: 0
     _IsFrozen: 0
     _IsGoneOff: 0
+    _canReload: 0
     canBeUsedInToolBar: 0
     itemDmageReduction: 0
     _textMeshProUGUI: {fileID: 0}
     _itemDamageReductions: 0
-  player: {fileID: 0}
   effectsInfoPopup: {fileID: 70953056}
   itemType: 5
 --- !u!225 &2073313046
@@ -299975,28 +299758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 1272661912}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -300968,28 +300730,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 1853982699}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -301397,28 +301138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -301892,28 +301612,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -302044,7 +301743,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemSlotContainer: {fileID: 1045372487}
   itemSlotTemplate: {fileID: 422955512}
-  player: {fileID: 1079618937}
 --- !u!1 &2030314192246619168
 GameObject:
   m_ObjectHideFlags: 0
@@ -302615,333 +302313,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b7647f8af82501c4eb95f722ea553a92, type: 3}
---- !u!1 &4053016590397329409
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4053016590397329464}
-  - component: {fileID: 4053016590397329465}
-  - component: {fileID: 4053016590397329413}
-  - component: {fileID: 4053016590397329410}
-  - component: {fileID: 4053016590397329467}
-  - component: {fileID: 4053016590397329466}
-  - component: {fileID: 4053016590397329468}
-  - component: {fileID: 4053016590397329469}
-  - component: {fileID: 4053016590397329471}
-  - component: {fileID: 4053016590397329472}
-  - component: {fileID: 4053016590397329473}
-  - component: {fileID: 4053016590397329474}
-  m_Layer: 12
-  m_Name: Zombie_Boss
-  m_TagString: Boss
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &4053016590397329410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2161c80fc583ac45a8b2c5a3622183e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemylootLevel: 1
-  elementalEffect: 0
-  player: {fileID: 0}
-  _currentAttackLeftPos: {fileID: 0}
-  _currentAttackRightPos: {fileID: 0}
-  _currentAttackDir: {fileID: 0}
-  firePos: {x: 0, y: 0, z: 0}
-  attackOffset: {x: 0, y: 0, z: 0}
-  canDoAttack: 1
-  isDefence: 0
-  LaunchingForce: 0
-  directionX: 0
-  clampOffset: 4
-  enemyType: 8
---- !u!114 &4053016590397329413
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 641534783b980e3499bd5399cf66b235, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _staggerValue: 80
-  _healthVal: 100
-  _maxHealth: 100
-  _minHealth: 0
-  _enragedHealth: 0
-  _fallingDamageVal: 0
-  stateTexts: []
-  fullResistance: 0
-  takeDamageType: 02000000
-  TakeDamageDuringStance: 1
-  _damageShockTimeCooldown: 0
-  _currentdamageShockTime: 0
-  _damageShockCooldownRate: 0
-  _canTakeDamage: 0
-  isAiController: 1
-  isStaggered: 0
-  isEnraged: 0
-  isInDeathAnim: 0
-  healthBar: {fileID: 1727086887}
-  _flashMat: {fileID: 2100000, guid: 1e3591220397af144a86f8a9e2483982, type: 2}
-  _flashDuration: 0.125
-  _staggerTimeCooldown: 0
-  _currentStaggerTime: 0
-  _staggerCooldownRate: 0
---- !u!4 &4053016590397329464
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 445.98, y: -0.56, z: 0}
-  m_LocalScale: {x: 7, y: 7, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1735275886}
-  m_RootOrder: 3
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &4053016590397329465
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1290320587
-  m_SortingLayer: 2
-  m_SortingOrder: 0
-  m_Sprite: {fileID: -492528100, guid: 8fc6f09067705ae41acc3284a14acb9f, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 0.64, y: 0.6400521}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
---- !u!114 &4053016590397329466
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4ac08277d81c2347850c58fd2d82bc4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  jumpHeight: 4
-  timeToJumpApex: 0.4
-  knockBackForce: 0
-  knockBackCount: 0
-  knockBackTime: 0
-  speed: 0.2
-  chaseRange: 10
-  originalTargetVelocity: 0
-  targetVelocityX: 0
-  enragedTargetVelocity: 0
-  obstacleMask:
-    serializedVersion: 2
-    m_Bits: 512
-  knockBackFromRight: 0
-  isGrounded: 0
-  moveEnemy: 0
-  isFlipped: 0
-  facingLeft: 1
-  isBeingKnockedBack: 0
-  velocity: {x: 0, y: 0, z: 0}
-  enemyType: 2
-  PlayerlayerMask:
-    serializedVersion: 2
-    m_Bits: 256
-  offset: {x: 0, y: 0, z: 0}
-  horRayCount: 4
-  vertRayCount: 4
---- !u!95 &4053016590397329467
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 307aac9a6775c1d4b86c7a15b76b98a6, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
---- !u!61 &4053016590397329468
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.0033224672, y: -0.06878844}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.64, y: 0.6400521}
-    newSize: {x: 0.64, y: 0.6400521}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.14689419, y: 0.42588568}
-  m_EdgeRadius: 0
---- !u!50 &4053016590397329469
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
---- !u!58 &4053016590397329471
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.0009787424, y: 0.068145484}
-  serializedVersion: 2
-  m_Radius: 0.112812586
---- !u!114 &4053016590397329472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68ef791d538bd4544b01534dfc92d792, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  knockBackForce: 6
-  knockBackForceSmall: 0
-  knockBackCount: 0
-  knockBackTime: 0.2
-  canMove: 1
-  knockBackFromRight: 0
-  knockBackStarted: 0
---- !u!114 &4053016590397329473
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 287799b428a3f5f4095b3495b741d3cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Defence: 0
-  SpeedDecrease: 0
-  SpeedIncrease: 0
-  PierceDefence: 0
-  ElementalResistance: 0
-  ExplosiveResistance: 0
---- !u!114 &4053016590397329474
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053016590397329409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf6093c3c065635489aa71ec67b24efb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &4152535711294025270
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -303439,28 +302810,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 811922818}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -304256,28 +303606,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 1715903877}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -304818,28 +304147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 2048979616}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -305408,28 +304716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 391245503}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -305595,28 +304882,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 611576923}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -306847,28 +306113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 1099618267}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -307034,28 +306279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 297334459}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -307969,28 +307193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 685300441}
-  player: {fileID: 1079618937}
   stateArmourTexts:
   - {fileID: 1786723541}
   - {fileID: 1168774842}
@@ -308515,135 +307718,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 32147d68972e3a24aab06811a17e1069, type: 3}
---- !u!1001 &6362139665364612158
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1735275886}
-    m_Modifications:
-    - target: {fileID: 4485904005060968832, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4485904005060968833, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: _flashMat
-      value: 
-      objectReference: {fileID: 2100000, guid: 1e3591220397af144a86f8a9e2483982, type: 2}
-    - target: {fileID: 4485904005060968833, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: _flashDuration
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4485904005060968834, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1079618937}
-    - target: {fileID: 4485904005060968842, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4485904005060968842, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 103.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4485904005060968842, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -12.07
-      objectReference: {fileID: 0}
-    - target: {fileID: 4485904005060968845, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_Simulated
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 134.03
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.7300005
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432342, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432343, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1079618937}
-    - target: {fileID: 6362139664371432343, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: _camera
-      value: 
-      objectReference: {fileID: 519420031}
-    - target: {fileID: 6362139664371432343, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: enemyType
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432346, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: enemyType
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6362139664371432352, guid: 00551641298380245a8303ef30aceb38,
-        type: 3}
-      propertyPath: m_Name
-      value: Beetle
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 00551641298380245a8303ef30aceb38, type: 3}
 --- !u!1001 &7384563832638235087
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -308914,28 +307988,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -309075,28 +308128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -309602,28 +308634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -309763,28 +308774,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -310001,28 +308991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -310162,28 +309131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -310400,28 +309348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -311062,28 +309989,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -311223,28 +310129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -311384,28 +310269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -311770,28 +310634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -312242,28 +311085,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -312634,28 +311456,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -312949,28 +311750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -313322,28 +312102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -313483,28 +312242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -313721,28 +312459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -313882,28 +312599,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -314178,28 +312874,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209dc0d4d528184469aec72eb1164157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStored:
-    currentLevel: 0
-    itemType: 0
-    itemTextType: 0
-    weaponType: 0
-    slotType: 0
-    amount: 0
-    arrowAmount: 0
-    _shopCost: 0
-    _itemFoodVal: 0
-    _isEdible: 0
-    _canBeEaten: 0
-    _readyToEat: 0
-    _canbeCooked: 0
-    _IsFrozen: 0
-    _IsGoneOff: 0
-    canBeUsedInToolBar: 0
-    itemDmageReduction: 0
-    _textMeshProUGUI: {fileID: 0}
-    _itemDamageReductions: 0
   itemImage: {fileID: 0}
-  player: {fileID: 0}
   stateArmourTexts: []
   effectsInfoPopupTexts: []
   elementalResistanceImage: {fileID: 0}
@@ -314281,416 +312956,3 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 02923bec3b4591240bf2851170eaa98e, type: 3}
---- !u!1 &8967923911742413600
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8967923911742413603}
-  m_Layer: 12
-  m_Name: AttackRightPos
-  m_TagString: Enemy
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8967923911742413603
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923911742413600}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.04, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8967923912374164737}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &8967923912374164737
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 39.93, y: 3.94, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8967923911742413603}
-  m_Father: {fileID: 1735275886}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!50 &8967923912374164744
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
---- !u!114 &8967923912374164745
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f856e18a0f3e2e429f5686efac45f67, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  jumpHeight: 4
-  timeToJumpApex: 0.4
-  knockBackForce: 0
-  knockBackCount: 0
-  knockBackTime: 0
-  speed: 0.2
-  chaseRange: 10
-  originalTargetVelocity: 0
-  targetVelocityX: 0
-  enragedTargetVelocity: 0
-  obstacleMask:
-    serializedVersion: 2
-    m_Bits: 512
-  knockBackFromRight: 0
-  isGrounded: 0
-  moveEnemy: 0
-  isFlipped: 0
-  facingLeft: 1
-  isBeingKnockedBack: 0
-  velocity: {x: 0, y: 0, z: 0}
-  layerMask:
-    serializedVersion: 2
-    m_Bits: 512
-  runRange: 5
-  attackRange: 10
-  canJump: 0
-  healthComponent: {fileID: 0}
-  moneyComponent: {fileID: 0}
-  player: {fileID: 0}
-  enemyAttackComponent: {fileID: 0}
-  enemyAttackKnockback: {fileID: 0}
---- !u!114 &8967923912374164746
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2161c80fc583ac45a8b2c5a3622183e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemylootLevel: 1
-  elementalEffect: 2
-  player: {fileID: 0}
-  _currentAttackLeftPos: {fileID: 8967923911742413603}
-  _currentAttackRightPos: {fileID: 8967923911742413603}
-  _currentAttackDir: {fileID: 0}
-  firePos: {x: 0, y: 0, z: 0}
-  attackOffset: {x: 0, y: 0, z: 0}
-  canDoAttack: 1
-  isDefence: 0
-  LaunchingForce: 2
-  directionX: 0
-  clampOffset: 4
-  enemyType: 2
---- !u!114 &8967923912374164747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68ef791d538bd4544b01534dfc92d792, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  knockBackForce: 6
-  knockBackForceSmall: 0
-  knockBackCount: 0
-  knockBackTime: 0.2
-  canMove: 1
-  knockBackFromRight: 0
-  knockBackStarted: 0
---- !u!95 &8967923912374164748
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ea826894d07df9346b1b155f3102b289, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &8967923912374164749
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 641534783b980e3499bd5399cf66b235, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _staggerValue: 0
-  _healthVal: 100
-  _maxHealth: 100
-  _minHealth: 0
-  _enragedHealth: 0
-  _fallingDamageVal: 0
-  stateTexts: []
-  fullResistance: 0
-  takeDamageType: 
-  TakeDamageDuringStance: 2
-  _damageShockTimeCooldown: 0
-  _currentdamageShockTime: 0
-  _damageShockCooldownRate: 0
-  _canTakeDamage: 0
-  isAiController: 0
-  isStaggered: 0
-  isEnraged: 0
-  isInDeathAnim: 0
-  healthBar: {fileID: 0}
-  _flashMat: {fileID: 2100000, guid: 1e3591220397af144a86f8a9e2483982, type: 2}
-  _flashDuration: 0.1
-  _staggerTimeCooldown: 0
-  _currentStaggerTime: 0
-  _staggerCooldownRate: 0
---- !u!212 &8967923912374164750
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1290320587
-  m_SortingLayer: 2
-  m_SortingOrder: 4
-  m_Sprite: {fileID: -667092177, guid: 5cc441ff40cd9a9449ac27093f37d4ce, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 0.64, y: 0.6400521}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
---- !u!61 &8967923912374164751
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967923912374164758}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.013678715, y: -0.04863511}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.64, y: 0.64}
-    newSize: {x: 0.64, y: 0.6400521}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.18708497, y: 0.46982917}
-  m_EdgeRadius: 0
---- !u!1 &8967923912374164758
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8967923912374164737}
-  - component: {fileID: 8967923912374164750}
-  - component: {fileID: 8967923912374164751}
-  - component: {fileID: 8967923912374164748}
-  - component: {fileID: 8967923912374164749}
-  - component: {fileID: 8967923912374164746}
-  - component: {fileID: 8967923912374164747}
-  - component: {fileID: 8967923912374164744}
-  - component: {fileID: 8967923912374164745}
-  m_Layer: 12
-  m_Name: 'SkeletonEnemy '
-  m_TagString: Enemy
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!1001 &8978018425779979450
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1735275886}
-    m_Modifications:
-    - target: {fileID: 8978018424622273648, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 1079618936}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 195.48
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 17.79
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273651, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273652, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1079618937}
-    - target: {fileID: 8978018424622273654, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1079618937}
-    - target: {fileID: 8978018424622273654, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: playerTransform
-      value: 
-      objectReference: {fileID: 1079618936}
-    - target: {fileID: 8978018424622273660, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_Name
-      value: BirdEnemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018424622273660, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8978018425200123162, guid: 5ed93dd177ffa7d458fa773e5a64533d,
-        type: 3}
-      propertyPath: playerTrans
-      value: 
-      objectReference: {fileID: 1079618936}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5ed93dd177ffa7d458fa773e5a64533d, type: 3}

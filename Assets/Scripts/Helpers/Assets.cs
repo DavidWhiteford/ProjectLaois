@@ -35,6 +35,16 @@ public class Assets : MonoBehaviour
     [Header("Standard Materials")]
     public Material SpriteLitDefault2;
 
+    [Header("Enemy Prefabs")]
+    public GameObject slim;
+    public GameObject fireSlim;
+    public GameObject zombie;
+    public GameObject skeleton;
+    public GameObject spiker;
+    public GameObject eagle;
+    public GameObject flyingeye;
+    public GameObject fireSpiker;
+    public GameObject beetle;
 
     [Header("Player Materials")]
     public Material fireSwordMat;
@@ -162,6 +172,7 @@ public class Assets : MonoBehaviour
     public GameObject pickUpParticles;
     public GameObject explosiveParticles;
     public GameObject bloodEffect;
+    public GameObject harvestEffect;
     public GameObject deathEffect;
     public GameObject laserDeSpawnEffect;
     public GameObject healEffect;

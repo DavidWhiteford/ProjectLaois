@@ -24,14 +24,14 @@ public class EnemyGFX : MonoBehaviour
             if(animator.GetBool("IsLunging"))
             {
                 //look Up--Player is Above and to the left
-                if (GameReferences.Instance.Player.transform.position.y >= transform.position.y &&
-                    GameReferences.Instance.Player.transform.position.x <= transform.position.x)
+                if (GameReferences.GameReferencesInstance.Player.transform.position.y >= transform.position.y &&
+                    GameReferences.GameReferencesInstance.Player.transform.position.x <= transform.position.x)
                 {
                      transform.eulerAngles = new Vector3(transform.eulerAngles.x, transform.eulerAngles.y, -90);
                 }
                 //look Up--Player is Above and to the right
-                if (GameReferences.Instance.Player.transform.position.y >= transform.position.y && 
-                    GameReferences.Instance.Player.transform.position.x >= transform.position.x)
+                if (GameReferences.GameReferencesInstance.Player.transform.position.y >= transform.position.y && 
+                    GameReferences.GameReferencesInstance.Player.transform.position.x >= transform.position.x)
                 {
                     transform.eulerAngles = new Vector3(transform.eulerAngles.x, 180, -90);
                 }
@@ -42,13 +42,13 @@ public class EnemyGFX : MonoBehaviour
 
                 //look Right--Player is right
                 if (aiPath.desiredVelocity.x >= 0.01f || 
-                    GameReferences.Instance.Player.transform.position.x >= transform.position.x)
+                    GameReferences.GameReferencesInstance.Player.transform.position.x >= transform.position.x)
                 {
                     transform.localScale = new Vector3(-scale, scale, 1.0f);
                 }
                 //look Left--Player is left
                 if (aiPath.desiredVelocity.x <= -0.01f || 
-                    GameReferences.Instance.Player.transform.position.x <= transform.position.x)
+                    GameReferences.GameReferencesInstance.Player.transform.position.x <= transform.position.x)
                 {
                     transform.localScale = new Vector3(scale, scale, 1.0f);
                 }

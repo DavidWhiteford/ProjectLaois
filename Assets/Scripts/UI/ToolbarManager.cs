@@ -62,7 +62,7 @@ public class ToolbarManager : MonoBehaviour
 
     private void OnDisable()
     {
-        OnSelectedSlotChanged += UseItemInToolBar;
+        OnSelectedSlotChanged -= UseItemInToolBar;
     }
 
     public Slot GetProjectileForProjectileSlot()
@@ -133,7 +133,7 @@ public class ToolbarManager : MonoBehaviour
             _heldItem = _selectedSlot.GetItemStored();
             if (_heldItem._isEdible)
             {
-                GameReferences.Instance.PlayerClass.healthComponent.IncreaseHealth(_selectedSlot.GetItemStored()._itemFoodVal);
+                GameReferences.GameReferencesInstance.PlayerClass.healthComponent.IncreaseHealth(_selectedSlot.GetItemStored()._itemFoodVal);
                 //_playerController.GetInventoryCraftingMenu().RemoveItem(_selectedSlot.GetItemStored());
                 _selectedSlot.itemImage = null;
                 _selectedSlot.itemImage.gameObject.SetActive(false);

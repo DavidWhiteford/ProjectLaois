@@ -13,7 +13,7 @@ public class BossFightManager : MonoBehaviour
     [SerializeField] GameObject Boss;
 
     bool bossFightActive = false;
-    public HealthBar healthBar = null;
+    public SliderBar healthBar = null;
 
     [SerializeField] List<GameObject> gameObjectsActiveOnStagger;
     [SerializeField] List<GameObject> damageGameObjects;
@@ -30,6 +30,7 @@ public class BossFightManager : MonoBehaviour
         if (Boss != null)
         {
             healthComponent = Boss.GetComponent<HealthComponent>();
+            healthComponent.OnDeathEventHandler += HealthComponent_OnDeathEventHandler;
             healthBar = healthComponent.healthBar;
             damageGameObjectListAllowedSize = DamageGameOjectPositions.Count;
             
@@ -42,6 +43,45 @@ public class BossFightManager : MonoBehaviour
         else
         {
             gameObject.SetActive(false);
+        }
+    }
+
+    private void HealthComponent_OnDeathEventHandler(object sender, System.EventArgs e)
+    {
+        if (progressionObject)
+        {
+            progressionObject.gameObject.SetActive(true);
+        }
+
+        Animator animator = Boss.GetComponent<Animator>();
+        if (animator)
+        {
+            animator.SetBool("IsDead", true);
+        }
+
+        if (currentBossLootLevel != GlobalHelpers.PlayerLootLevel.None)
+        {
+            Loot_Controller loot_Controller = Boss.GetComponent<Loot_Controller>();
+            if (loot_Controller)
+            {
+                foreach (Item item in loot_Controller.GetInventoryCraftingMenu().GetItems())
+                {
+                    if (item != null)
+                    {
+                        loot_Controller.GetInventoryCraftingMenu().RemoveItem(item);
+                        ItemForInventoy.DropItem(Boss.transform.position, item);
+                    }
+                }
+            }
+
+            if (GameReferences.GameReferencesInstance.PlayerClass)
+            {
+                GlobalHelpers.PlayerLootLevel playerlootLevel = GameReferences.GameReferencesInstance.PlayerClass.GetPlayerLootLevel();
+                if (playerlootLevel != currentBossLootLevel)
+                {
+                    GameReferences.GameReferencesInstance.PlayerClass.SetPlayerLootLevel(currentBossLootLevel);
+                }
+            }
         }
     }
 
@@ -87,47 +127,6 @@ public class BossFightManager : MonoBehaviour
                         }
                         damageGameObjects.Clear();
                     }
-                }
-
-
-                if (!healthComponent.GetIsAlive())
-                {
-                    if (progressionObject)
-                    {
-                        progressionObject.gameObject.SetActive(true);
-                    }
-                   
-                    Animator animator = Boss.GetComponent<Animator>();
-                    if(animator)
-                    {
-                        animator.SetBool("IsDead", true);
-                    }
-                       
-                    if (currentBossLootLevel != GlobalHelpers.PlayerLootLevel.None)
-                    {
-                        Loot_Controller loot_Controller = Boss.GetComponent<Loot_Controller>();
-                        if(loot_Controller)
-                        {
-                            foreach(Item item in loot_Controller.GetInventoryCraftingMenu().GetItems())
-                            {
-                                if (item != null)
-                                {
-                                    loot_Controller.GetInventoryCraftingMenu().RemoveItem(item);
-                                    ItemForInventoy.DropItem(Boss.transform.position, item);
-                                }
-                            }
-                        }
-
-                        if (GameReferences.Instance.PlayerClass)
-                        {
-                            GlobalHelpers.PlayerLootLevel playerlootLevel = GameReferences.Instance.PlayerClass.GetPlayerLootLevel();
-                            if (playerlootLevel != currentBossLootLevel)
-                            {
-                            GameReferences.Instance.PlayerClass.SetPlayerLootLevel(currentBossLootLevel);
-                            }
-                        }
-                    }
-                    
                 }
             }
         }

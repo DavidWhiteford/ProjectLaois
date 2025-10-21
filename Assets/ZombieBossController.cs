@@ -63,16 +63,36 @@ public class ZombieBossController : EnemyController
         rb = GetComponent<Rigidbody2D>();
         enemyAttackComponent = GetComponent<EnemyAttackComponent>();
         healthComponent = GetComponent<HealthComponent>();
+        healthComponent.OnDeathEventHandler += HealthComponent_OnDeathEventHandler;
+
         attackKnockback = GetComponent<AttackKnockback>();
         enemySimpleAnimationController = GetComponent<EnemySimpleAnimationController>();
 
         CalculateRaySpacing();
     }
 
+    private void HealthComponent_OnDeathEventHandler(object sender, System.EventArgs e)
+    {
+        Animator animator = GetComponent<Animator>();
+        if (animator)
+        {
+            animator.SetBool("IsAlive", false);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        healthComponent.OnDeathEventHandler -= HealthComponent_OnDeathEventHandler;
+    }
+
+    private void OnDisable()
+    {
+        healthComponent.OnDeathEventHandler -= HealthComponent_OnDeathEventHandler;
+    }
+
     private void Update()
     {
         //enemyAttackKnockback.CheckIfEnemyBeingKnockedBack();
-        CheckZombieDead();
 
         //if (_camera != null)
         //{
@@ -137,46 +157,6 @@ public class ZombieBossController : EnemyController
         }
         return false;
     }
-
-    void CheckZombieDead()
-    {
-        if (healthComponent)
-        {
-            if (!healthComponent.GetIsAlive())
-            {
-                Animator animator = GetComponent<Animator>();
-                if (animator)
-                {
-                    animator.SetBool("IsAlive", false);
-                }
-            }
-        }
-    }
-
-    //public void LookAtPlayer()
-    //{
-    //    if (player != null)
-    //    {
-    //        Vector3 flipped = transform.localScale;
-    //        flipped.z *= -1.0f;
-
-    //        if (transform.position.x > player.position.x && isFlipped)
-    //        {
-    //            transform.localScale = flipped;
-    //            transform.Rotate(0.0f, 180.0f, 0.0f);
-    //            isFlipped = false;
-    //            facingLeft = true;
-    //        }
-    //        else if (transform.position.x < player.position.x && !isFlipped)
-    //        {
-    //            transform.localScale = flipped;
-    //            transform.Rotate(0.0f, 180.0f, 0.0f);
-    //            isFlipped = true;
-    //            facingLeft = false;
-    //        }  
-    //    }
-    //}
-
     public void UpdateRaycastOrigins()
     {
         Bounds bounds = GetComponent<BoxCollider2D>().bounds;

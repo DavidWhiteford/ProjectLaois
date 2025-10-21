@@ -1,8 +1,35 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public static class GlobalHelpers
 {
+    public enum BiomeType { Grassland, Desert, Snow }
+
+    public enum TerrainType
+    {
+        Plains,
+        Lake,
+        Hills,
+        Mountains,
+        Ocean,
+        Snow,
+    }
+
+    public enum TileType
+    {
+        None,
+        Grass,
+        SnowGrass,
+        Dirt,
+        FrozenDirt,
+        Stone,
+        SandStone,
+        Sand,
+        Water
+    }
+
     public enum SlotType
     {
         None,
@@ -172,6 +199,11 @@ public static class GlobalHelpers
             legs = t_legs;
         }
 
+    }
+
+    public class EnemyEventArgs : EventArgs
+    {
+        public GameObject spawnedEnemy;
     }
 
     public class StatusEffectObject
@@ -400,23 +432,23 @@ public static class GlobalHelpers
             switch (lootLevel)
             {
                 case PlayerLootLevel.Lvl1:
-                    _maxAttackDamage = Random.Range(10, 15);
+                    _maxAttackDamage = UnityEngine.Random.Range(10, 15);
                     _minAttackDamage = 6;
                     break;
                 case PlayerLootLevel.Lvl2:
-                    _maxAttackDamage = Random.Range(15, 35);
+                    _maxAttackDamage = UnityEngine.Random.Range(15, 35);
                     _minAttackDamage = 16;
                     break;
                 case PlayerLootLevel.Lvl3:
-                    _maxAttackDamage = Random.Range(35, 50);
+                    _maxAttackDamage = UnityEngine.Random.Range(35, 50);
                     _minAttackDamage = 36;
                     break;
                 case PlayerLootLevel.Lvl4:
-                    _maxAttackDamage = Random.Range(50, 65);
+                    _maxAttackDamage = UnityEngine.Random.Range(50, 65);
                     _minAttackDamage = 51;
                     break;
                 case PlayerLootLevel.Lvl5:
-                    _maxAttackDamage = Random.Range(65, 80);
+                    _maxAttackDamage = UnityEngine.Random.Range(65, 80);
                     _minAttackDamage = 66;
                     break;
             }
@@ -460,7 +492,7 @@ public static class GlobalHelpers
 
         public float GetAttackRandomDamage()
         {
-            return Random.Range(_minAttackDamage, _maxAttackDamage);
+            return UnityEngine.Random.Range(_minAttackDamage, _maxAttackDamage);
         }
 
         public float GetAttackMinDamage()
@@ -819,21 +851,21 @@ public static class GlobalHelpers
         switch (itemLevel)
         {
             case ItemLevel.Lvl1:
-                return Random.Range(0, 10);
+                return UnityEngine.Random.Range(0, 10);
             case ItemLevel.Lvl2:
-                return Random.Range(10, 20);
+                return UnityEngine.Random.Range(10, 20);
             case ItemLevel.Lvl3:
-                return Random.Range(20, 30);
+                return UnityEngine.Random.Range(20, 30);
             case ItemLevel.Lvl4:
-                return Random.Range(30, 40);
+                return UnityEngine.Random.Range(30, 40);
             case ItemLevel.Lvl5:
-                return Random.Range(40, 50);
+                return UnityEngine.Random.Range(40, 50);
         }
         return 0;
     }
 
 
-    public static WeaponStates RollWeaponStates(ItemLevel itemLevel, GlobalHelpers.ItemType itemType, bool hasElementalDamage = false)
+    public static WeaponStates RollItemStates(ItemLevel itemLevel, GlobalHelpers.ItemType itemType, bool hasElementalDamage = false)
     {
         WeaponStates weaponfStates;
         int damage = 0;
@@ -843,35 +875,67 @@ public static class GlobalHelpers
         switch (itemLevel)
         {
             case ItemLevel.Lvl1:
-                pierceDamage = (itemType == ItemType.BowItem ? Random.Range(1, 10) : 0);
-                damage = (itemType == ItemType.SwordItem ? Random.Range(1, 8) : 0);
-                elementalDamage = (hasElementalDamage ? Random.Range(1, 4) : 0);
+                pierceDamage = (itemType == ItemType.BowItem ? UnityEngine.Random.Range(1, 10) : 0);
+                damage = (itemType == ItemType.SwordItem ? UnityEngine.Random.Range(1, 8) : 0);
+                elementalDamage = (hasElementalDamage ? UnityEngine.Random.Range(1, 4) : 0);
                 break;
             case ItemLevel.Lvl2:
-                pierceDamage = (itemType == ItemType.BowItem ? Random.Range(10, 20) : 0);
-                damage = (itemType == ItemType.SwordItem ? Random.Range(8, 16) : 0);
-                elementalDamage = (hasElementalDamage ? Random.Range(4, 8) : 0);
+                pierceDamage = (itemType == ItemType.BowItem ? UnityEngine.Random.Range(10, 20) : 0);
+                damage = (itemType == ItemType.SwordItem ? UnityEngine.Random.Range(8, 16) : 0);
+                elementalDamage = (hasElementalDamage ? UnityEngine.Random.Range(4, 8) : 0);
                 break;
             case ItemLevel.Lvl3:
-                pierceDamage = (itemType == ItemType.BowItem ? Random.Range(20, 30) : 0);
-                damage = (itemType == ItemType.SwordItem ? Random.Range(16, 24) : 0);
-                elementalDamage = (hasElementalDamage ? Random.Range(8, 12) : 0);
+                pierceDamage = (itemType == ItemType.BowItem ? UnityEngine.Random.Range(20, 30) : 0);
+                damage = (itemType == ItemType.SwordItem ? UnityEngine.Random.Range(16, 24) : 0);
+                elementalDamage = (hasElementalDamage ? UnityEngine.Random.Range(8, 12) : 0);
                 break;
             case ItemLevel.Lvl4:
-                pierceDamage = (itemType == ItemType.BowItem ? Random.Range(30, 40) : 0);
-                damage = (itemType == ItemType.SwordItem ? Random.Range(24, 32) : 0);
-                elementalDamage = (hasElementalDamage ? Random.Range(12, 15) : 0);
+                pierceDamage = (itemType == ItemType.BowItem ? UnityEngine.Random.Range(30, 40) : 0);
+                damage = (itemType == ItemType.SwordItem ? UnityEngine.Random.Range(24, 32) : 0);
+                elementalDamage = (hasElementalDamage ? UnityEngine.Random.Range(12, 15) : 0);
                 break;
             case ItemLevel.Lvl5:
-                pierceDamage = (itemType == ItemType.BowItem ? Random.Range(40, 50) : 0);
-                damage = (itemType == ItemType.SwordItem ? Random.Range(32, 40) : 0);
-                elementalDamage = (hasElementalDamage ? Random.Range(15, 18) : 0);
+                pierceDamage = (itemType == ItemType.BowItem ? UnityEngine.Random.Range(40, 50) : 0);
+                damage = (itemType == ItemType.SwordItem ? UnityEngine.Random.Range(32, 40) : 0);
+                elementalDamage = (hasElementalDamage ? UnityEngine.Random.Range(15, 18) : 0);
                 break;
         }
 
         weaponfStates = new WeaponStates(damage, pierceDamage, elementalDamage);
         return weaponfStates;
     }
+
+    public static WeaponStates RollStatesByLevel(ItemLevel itemLevel)
+    {
+        WeaponStates weaponfStates;
+        int damage = 0;
+        int pierceDamage = 0;
+        int elementalDamage = 0;
+
+        switch (itemLevel)
+        {
+            case ItemLevel.Lvl1:   
+                damage = UnityEngine.Random.Range(1, 8);
+                break;
+            case ItemLevel.Lvl2:
+                damage = UnityEngine.Random.Range(8, 16);
+                break;
+            case ItemLevel.Lvl3:
+                damage = UnityEngine.Random.Range(16, 24);
+                break;
+            case ItemLevel.Lvl4:
+                damage = UnityEngine.Random.Range(24, 32);
+                break;
+            case ItemLevel.Lvl5:
+                damage = UnityEngine.Random.Range(32, 40);
+                break;
+        }
+
+        weaponfStates = new WeaponStates(damage, pierceDamage, elementalDamage);
+        return weaponfStates;
+    }
+
+
 
     public static void DamageStates(PlayerLootLevel lootLevel)
     {
@@ -881,23 +945,23 @@ public static class GlobalHelpers
         switch (lootLevel)
         {
             case PlayerLootLevel.Lvl1:
-                _maxAttackDamage = Random.Range(10, 15);
+                _maxAttackDamage = UnityEngine.Random.Range(10, 15);
                 _minAttackDamage = 6;
                 break;
             case PlayerLootLevel.Lvl2:
-                _maxAttackDamage = Random.Range(15, 35);
+                _maxAttackDamage = UnityEngine.Random.Range(15, 35);
                 _minAttackDamage = 16;
                 break;
             case PlayerLootLevel.Lvl3:
-                _maxAttackDamage = Random.Range(35, 50);
+                _maxAttackDamage = UnityEngine.Random.Range(35, 50);
                 _minAttackDamage = 36;
                 break;
             case PlayerLootLevel.Lvl4:
-                _maxAttackDamage = Random.Range(50, 65);
+                _maxAttackDamage = UnityEngine.Random.Range(50, 65);
                 _minAttackDamage = 51;
                 break;
             case PlayerLootLevel.Lvl5:
-                _maxAttackDamage = Random.Range(65, 80);
+                _maxAttackDamage = UnityEngine.Random.Range(65, 80);
                 _minAttackDamage = 66;
                 break;
         }
@@ -919,44 +983,44 @@ public static class GlobalHelpers
         switch (itemLevel)
         {
             case ItemLevel.Lvl1:
-                defence = Random.Range(1, 10);
-                speedDecrease = Random.Range(0, 1);
-                speedIncrease = Random.Range(0, 1);
-                pierceDefence = Random.Range(1, 5);
-                elementalResitance = Random.Range(1, 8);
-                explosiveResitance = Random.Range(1, 10);
+                defence = UnityEngine.Random.Range(1, 10);
+                speedDecrease = UnityEngine.Random.Range(0, 1);
+                speedIncrease = UnityEngine.Random.Range(0, 1);
+                pierceDefence = UnityEngine.Random.Range(1, 5);
+                elementalResitance = UnityEngine.Random.Range(1, 8);
+                explosiveResitance = UnityEngine.Random.Range(1, 10);
                 break;
             case ItemLevel.Lvl2:
-                defence = Random.Range(15, 35);
-                speedDecrease = Random.Range(1, 2);
-                speedIncrease = Random.Range(1, 2);
-                pierceDefence = Random.Range(3, 7);
-                elementalResitance = Random.Range(4, 10);
-                explosiveResitance = Random.Range(10, 20);
+                defence = UnityEngine.Random.Range(15, 35);
+                speedDecrease = UnityEngine.Random.Range(1, 2);
+                speedIncrease = UnityEngine.Random.Range(1, 2);
+                pierceDefence = UnityEngine.Random.Range(3, 7);
+                elementalResitance = UnityEngine.Random.Range(4, 10);
+                explosiveResitance = UnityEngine.Random.Range(10, 20);
                 break;
             case ItemLevel.Lvl3:
-                defence = Random.Range(25, 35);
-                speedDecrease = Random.Range(1, 3);
-                speedIncrease = Random.Range(1, 2);
-                pierceDefence = Random.Range(7, 12);
-                elementalResitance = Random.Range(7, 14);
-                explosiveResitance = Random.Range(20, 25);
+                defence = UnityEngine.Random.Range(25, 35);
+                speedDecrease = UnityEngine.Random.Range(1, 3);
+                speedIncrease = UnityEngine.Random.Range(1, 2);
+                pierceDefence = UnityEngine.Random.Range(7, 12);
+                elementalResitance = UnityEngine.Random.Range(7, 14);
+                explosiveResitance = UnityEngine.Random.Range(20, 25);
                 break;
             case ItemLevel.Lvl4:
-                defence = Random.Range(35, 40);
-                speedDecrease = Random.Range(1, 4);
-                speedIncrease = Random.Range(1, 2);
-                pierceDefence = Random.Range(8, 15);
-                elementalResitance = Random.Range(10, 19);
-                explosiveResitance = Random.Range(25, 30);
+                defence = UnityEngine.Random.Range(35, 40);
+                speedDecrease = UnityEngine.Random.Range(1, 4);
+                speedIncrease = UnityEngine.Random.Range(1, 2);
+                pierceDefence = UnityEngine.Random.Range(8, 15);
+                elementalResitance = UnityEngine.Random.Range(10, 19);
+                explosiveResitance = UnityEngine.Random.Range(25, 30);
                 break;
             case ItemLevel.Lvl5:
-                defence = Random.Range(48, 75);
-                speedDecrease = Random.Range(2, 5);
-                speedIncrease = Random.Range(1, 2);
-                pierceDefence = Random.Range(17, 19);
-                elementalResitance = Random.Range(12, 24);
-                explosiveResitance = Random.Range(30, 35);
+                defence = UnityEngine.Random.Range(48, 75);
+                speedDecrease = UnityEngine.Random.Range(2, 5);
+                speedIncrease = UnityEngine.Random.Range(1, 2);
+                pierceDefence = UnityEngine.Random.Range(17, 19);
+                elementalResitance = UnityEngine.Random.Range(12, 24);
+                explosiveResitance = UnityEngine.Random.Range(30, 35);
                 break;
         }
 
@@ -1168,5 +1232,83 @@ public static class GlobalHelpers
         public static AnimationCurve Smooth => AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
         public static AnimationCurve Linear => AnimationCurve.Linear(0f, 0f, 1f, 1f);
+    }
+
+    //TERRAIN GEN STUFF
+    [System.Serializable]
+    public class BiomeTiles
+    {
+        public Tile surfaceTile;
+        public Tile dirtTile;
+        public Tile stoneTile;
+    }
+
+    [System.Serializable]
+    public class TerrainWeight
+    {
+        public TerrainType terrainType;
+        public float baseTerrainWeight;
+        public float currentTerrainWeight;
+    }
+
+    public class TerrainSelector
+    {
+        List<TerrainWeight> terrainWeights;
+
+        public TerrainSelector()
+        {
+
+        }
+
+
+        public TerrainSelector(List<TerrainWeight> t_terrainWeights)
+        {
+            terrainWeights = t_terrainWeights;
+
+            foreach (TerrainWeight weight in terrainWeights)
+            {
+                weight.currentTerrainWeight = weight.baseTerrainWeight;
+            }
+        }
+
+        public TerrainType GetNextTerrain()
+        {
+            float total = 0.0f;
+
+            foreach (TerrainWeight weight in terrainWeights)
+            {
+                total +=  weight.currentTerrainWeight;
+            }
+
+            float roll = UnityEngine.Random.Range(0.0f, total);
+
+            float cumulative = 0.0f;
+
+            TerrainWeight chosenTerrain = null;
+
+            foreach (TerrainWeight weight in terrainWeights)
+            {
+                cumulative += weight.currentTerrainWeight;
+                if (roll <= cumulative)
+                {
+                    chosenTerrain = weight;
+                    break;
+                }
+            }
+
+            foreach (TerrainWeight weight in terrainWeights)
+            {
+                if (weight == chosenTerrain)
+                {
+                    weight.currentTerrainWeight = Mathf.Max(1.0f, weight.currentTerrainWeight * 0.5f);
+                }
+                else
+                {
+                    weight.currentTerrainWeight += 1.0f;
+                }
+            }
+
+            return chosenTerrain.terrainType;
+        }
     }
 }

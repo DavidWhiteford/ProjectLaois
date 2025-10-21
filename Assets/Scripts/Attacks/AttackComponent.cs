@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 public class AttackComponent : MonoBehaviour
 {
-    [SerializeField] HealthBar attackHealthBar;
+    [SerializeField] SliderBar attackHealthBar;
     public float _attackTimeCountDown;
 
     public Animator _attackAnimation;
@@ -142,7 +142,7 @@ public class AttackComponent : MonoBehaviour
             isMouseHeld = false;
         }
 
-        if (GameReferences.Instance.PlayerClass.GetComponent<PlayerController>() != null)
+        if (GameReferences.GameReferencesInstance.PlayerClass.GetComponent<PlayerController>() != null)
         {
             if (toolbarManager != null && toolbarManager.GetItemSelected() != null)
             {
@@ -255,7 +255,7 @@ public class AttackComponent : MonoBehaviour
             Item arrowItem = arrowSlot.GetItemStored();
             if (arrowItem != null && arrowItem.amount > 0)
             {
-                GameReferences.Instance.PlayerClass.SetPlayerCanMover(false);
+                GameReferences.GameReferencesInstance.PlayerClass.SetPlayerCanMover(false);
                 attackStarted = true;
             }
         }
@@ -265,7 +265,7 @@ public class AttackComponent : MonoBehaviour
     {
         if (canAttack)
         {
-            if (GameReferences.Instance.PlayerClass.GetIsGrounded())
+            if (GameReferences.GameReferencesInstance.PlayerClass.GetIsGrounded())
             {
                 if (Input.GetMouseButtonDown(0))
                 {
@@ -273,7 +273,7 @@ public class AttackComponent : MonoBehaviour
                     {
                         heldItemSwing.StartSwing();
                     }
-                    GameReferences.Instance.PlayerClass.SetPlayerCanMover(false);
+                    GameReferences.GameReferencesInstance.PlayerClass.SetPlayerCanMover(false);
                     attackStarted = true;
                     if (attackCombo < 3)
                     {
@@ -290,14 +290,14 @@ public class AttackComponent : MonoBehaviour
                 isDefending = true;
                 canAttack = false;
                 _attackAnimation.SetBool("IsDefending", true);
-                GameReferences.Instance.PlayerClass.SetPlayerCanMover(false);
+                GameReferences.GameReferencesInstance.PlayerClass.SetPlayerCanMover(false);
             }
             else if (Input.GetMouseButtonUp(1))
             {
                 isDefending = false;
                 canAttack = true;
                 _attackAnimation.SetBool("IsDefending", false);
-                GameReferences.Instance.PlayerClass.SetPlayerCanMover(true);
+                GameReferences.GameReferencesInstance.PlayerClass.SetPlayerCanMover(true);
             }
         }
 
@@ -345,7 +345,7 @@ public class AttackComponent : MonoBehaviour
 
                 if (attackHealthBar != null)
                 {
-                    attackHealthBar.SetHealth((int)_currentAttackData._overHeatCurrentValue);
+                    attackHealthBar.SetSlider((int)_currentAttackData._overHeatCurrentValue);
                 }
 
                 firedProjectile.GetComponent<Rigidbody2D>().velocity = new Vector2(fireDirection.x * _currentAttackData._projectileSpeed, fireDirection.y * _currentAttackData._projectileSpeed);
@@ -393,7 +393,7 @@ public class AttackComponent : MonoBehaviour
 
                 if (attackHealthBar != null)
                 {
-                    attackHealthBar.SetHealth((int)_currentAttackData._overHeatCurrentValue);
+                    attackHealthBar.SetSlider((int)_currentAttackData._overHeatCurrentValue);
                 }
 
                 firedProjectile.GetComponent<Rigidbody2D>().velocity = new Vector2(fireDirection.x * _currentAttackData._projectileSpeed, fireDirection.y * _currentAttackData._projectileSpeed);
@@ -493,8 +493,8 @@ public class AttackComponent : MonoBehaviour
         Vector3 mouseScreenPos = Input.mousePosition;
         mouseScreenPos.z = 10;
         Vector2 mousePos = _playerCamera.ScreenToWorldPoint(mouseScreenPos);
-        float clampYMin = GameReferences.Instance.PlayerClass.transform.position.y - clampOffset;
-        float clampYMax = GameReferences.Instance.PlayerClass.transform.position.y + clampOffset;
+        float clampYMin = GameReferences.GameReferencesInstance.PlayerClass.transform.position.y - clampOffset;
+        float clampYMax = GameReferences.GameReferencesInstance.PlayerClass.transform.position.y + clampOffset;
         float clampedMouseY = Mathf.Clamp(mousePos.y, clampYMin, clampYMax);
         Vector2 dir = new Vector2(mousePos.x, clampedMouseY) - new Vector2(_projectileSpawnPos.position.x, _projectileSpawnPos.position.y);
 
@@ -526,7 +526,7 @@ public class AttackComponent : MonoBehaviour
         }
 
         _attackAnimation.SetTrigger("Attack");
-        GameReferences.Instance.PlayerClass.SetPlayerCanMover(true);
+        GameReferences.GameReferencesInstance.PlayerClass.SetPlayerCanMover(true);
     }
 
     void DoAttack()
@@ -555,6 +555,7 @@ public class AttackComponent : MonoBehaviour
                 else
                 {
                     NormalMeleeAttack(enemyHitCollider);
+                    
                 }
             }
         }
@@ -565,7 +566,6 @@ public class AttackComponent : MonoBehaviour
         HealthComponent healthComponent = enemyHitCollider.gameObject.GetComponent<HealthComponent>();
         if (healthComponent && healthComponent.GetIsAlive())
         {
-
             float staggerDamageToApply = 0.0f;
             GlobalHelpers.BossDamageOnBodyPartsValues bossDamageOnBodyPartsValues = new BossDamageOnBodyPartsValues(Random.Range(8.0f, 15.0f), Random.Range(4.0f, 8.0f), Random.Range(10.0f, 18.0f));
 

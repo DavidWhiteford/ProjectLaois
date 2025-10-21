@@ -64,11 +64,34 @@ public class EnemySimpleController : EnemyController
         speed = 0.2f;
         chaseRange = 10.0f;
         healthComponent = GetComponent<HealthComponent>();
+
+        healthComponent.OnDeathEventHandler += HealthComponent_OnDeathEventHandler; 
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        Physics2D.IgnoreCollision(GameReferences.Instance.Player.GetComponent<BoxCollider2D>(), GetComponent<BoxCollider2D>());
+        Physics2D.IgnoreCollision(GameReferences.GameReferencesInstance.Player.GetComponent<BoxCollider2D>(), GetComponent<BoxCollider2D>());
  
         enemyAttackComponent = GetComponent<EnemyAttackComponent>();
+    }
+
+    private void OnDestroy()
+    {
+        healthComponent.OnDeathEventHandler -= HealthComponent_OnDeathEventHandler;
+    }
+
+    private void OnDisable()
+    {
+        healthComponent.OnDeathEventHandler -= HealthComponent_OnDeathEventHandler;
+    }
+
+    private void HealthComponent_OnDeathEventHandler(object sender, System.EventArgs e)
+    {
+        Animator animator = GetComponent<Animator>();
+        if (animator != null)
+        {
+            velocity = new Vector3(0, 0, 0);
+            animator.SetBool("IsAlive", false);
+            GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezePosition;
+        }
     }
 
     private void Update()
@@ -87,7 +110,7 @@ public class EnemySimpleController : EnemyController
                     Animator animator = GetComponent<Animator>();
                     if (animator != null)
                     {
-                        if (GameReferences.Instance.PlayerClass != null)
+                        if (GameReferences.GameReferencesInstance.PlayerClass != null)
                         {
                             ShouldChasePlayer(animator);
                         }
@@ -124,7 +147,7 @@ public class EnemySimpleController : EnemyController
                     Rigidbody2D rigidbody2D = GetComponent<Rigidbody2D>();
                     if (rigidbody2D != null)
                     {
-                        if (Vector2.Distance(GameReferences.Instance.Player.transform.position,
+                        if (Vector2.Distance(GameReferences.GameReferencesInstance.Player.transform.position,
                             rigidbody2D.position) < attackRange)
                         {
                             SetDefenceMode(true);
@@ -138,7 +161,6 @@ public class EnemySimpleController : EnemyController
                 }
 
             }
-            CheckIsDead();
 
             if (_camera != null)
             {
@@ -178,9 +200,9 @@ public class EnemySimpleController : EnemyController
 
     void ShouldChasePlayer(Animator animator)
     {
-        if (GameReferences.Instance.PlayerClass != null)
+        if (GameReferences.GameReferencesInstance.PlayerClass != null)
         {
-            if(Vector2.Distance(GameReferences.Instance.Player.transform.position, transform.position)
+            if(Vector2.Distance(GameReferences.GameReferencesInstance.Player.transform.position, transform.position)
                 < chaseRange)
             {
                 moveEnemy = true;
@@ -194,22 +216,6 @@ public class EnemySimpleController : EnemyController
         }
     }
 
-    void CheckIsDead()
-    {
-        if (healthComponent)
-        {
-            if (!healthComponent.GetIsAlive())
-            {
-                Animator animator = GetComponent<Animator>();
-                if (animator != null)
-                {
-                    velocity = new Vector3(0, 0, 0);
-                    animator.SetBool("IsAlive", false);
-                    GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezePosition;
-                }
-            }
-        }
-    }
     public void SetDefenceMode(bool t_isInDefenceMode)
     {
         Animator animator = GetComponent<Animator>();

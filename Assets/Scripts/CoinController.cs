@@ -105,9 +105,9 @@ public class CoinController : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            if (GameReferences.Instance.PlayerClass != null)
+            if (GameReferences.GameReferencesInstance.PlayerClass != null)
             {
-                GameReferences.Instance.PlayerClass.GetComponent<MoneyController>().AddIncome(CoinValueBasedOnRarity());
+                GameReferences.GameReferencesInstance.PlayerClass.GetComponent<MoneyController>().AddIncome(CoinValueBasedOnRarity());
                 itemPickedUp = true;
             }
         }

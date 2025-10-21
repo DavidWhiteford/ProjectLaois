@@ -92,7 +92,7 @@ public class Slot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerE
 
                             hasItem = true;
 
-                            Player player = GameReferences.Instance.Player.GetComponent<Player>();
+                            Player player = GameReferences.GameReferencesInstance.Player.GetComponent<Player>();
                             if (player)
                             {
                                 if (!item.isStackable())
@@ -232,7 +232,7 @@ public class Slot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerE
             {
                 itemImage.sprite = null;
                 itemImage.gameObject.SetActive(false);
-                Player player = GameReferences.Instance.Player.GetComponent<Player>();
+                Player player = GameReferences.GameReferencesInstance.Player.GetComponent<Player>();
                 if (player)
                 {
                     player.GetInventoryCraftingMenu().AddItem(GetItemStored());

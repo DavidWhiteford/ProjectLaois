@@ -12,7 +12,7 @@ public class Zombie_Boss_Roar : StateMachineBehaviour
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        playerGameObject = GameReferences.Instance.Player;
+        playerGameObject = GameReferences.GameReferencesInstance.Player;
         rigidbody2D = animator.GetComponent<Rigidbody2D>();
         damageComplete = false;
     }

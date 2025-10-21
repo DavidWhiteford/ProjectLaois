@@ -48,7 +48,7 @@ namespace Laois
             }
             else if (inMouseFollowMode)
             {
-                float dist = Vector3.Distance(GameReferences.Instance.Player.transform.position, transform.position);
+                float dist = Vector3.Distance(GameReferences.GameReferencesInstance.Player.transform.position, transform.position);
                 Vector3 liveTarget = GetClampedMouseTarget();
 
                 if (liveTarget.x != 0 && liveTarget.y != 0)
@@ -65,16 +65,16 @@ namespace Laois
             {
                 inMouseFollowMode = false;
                 mouseMoveTarget = null;
-                float dist = Vector2.Distance(transform.position, GameReferences.Instance.Player.transform.position);
+                float dist = Vector2.Distance(transform.position, GameReferences.GameReferencesInstance.Player.transform.position);
                 if (dist > 0.1f)
                 {
-                    Vector3 playerPos = new Vector3(GameReferences.Instance.Player.transform.position.x, 
-                        GameReferences.Instance.Player.transform.position.y, -10);
+                    Vector3 playerPos = new Vector3(GameReferences.GameReferencesInstance.Player.transform.position.x, 
+                        GameReferences.GameReferencesInstance.Player.transform.position.y, -10);
 
                     transform.position = Vector3.MoveTowards(transform.position, playerPos, 
                         Time.deltaTime * aimReturnSpeed);
                 }
-                else if (!blockFollow && GameReferences.Instance.Player.transform != null && dist < 0.1f)
+                else if (!blockFollow && GameReferences.GameReferencesInstance.Player.transform != null && dist < 0.1f)
                 {
                     FollowPlayer();
                 }
@@ -84,10 +84,10 @@ namespace Laois
 
         void FollowPlayer()
         {
-            Vector3 targetPos = new Vector3(GameReferences.Instance.Player.transform.position.x, 
-                GameReferences.Instance.Player.transform.position.y, -10);
-            transform.position = new Vector3(GameReferences.Instance.Player.transform.transform.position.x, 
-                GameReferences.Instance.Player.transform.transform.position.y, -10);
+            Vector3 targetPos = new Vector3(GameReferences.GameReferencesInstance.Player.transform.position.x, 
+                GameReferences.GameReferencesInstance.Player.transform.position.y, -10);
+            transform.position = new Vector3(GameReferences.GameReferencesInstance.Player.transform.transform.position.x, 
+                GameReferences.GameReferencesInstance.Player.transform.transform.position.y, -10);
         }
 
         Vector3 GetClampedMouseTarget()
@@ -100,7 +100,7 @@ namespace Laois
             mouseWorldPos.z = 0f;
 
             // Clamp relative to player
-            Vector3 offsetFromPlayer = mouseWorldPos - GameReferences.Instance.Player.transform.position;
+            Vector3 offsetFromPlayer = mouseWorldPos - GameReferences.GameReferencesInstance.Player.transform.position;
 
             // Limit how far the camera can move from the player
             float maxX = maxDistanceFromPlayer; // max x distance
@@ -110,7 +110,7 @@ namespace Laois
             offsetFromPlayer.y = Mathf.Clamp(offsetFromPlayer.y, -maxY, maxY);
 
             // Final clamped target position
-            Vector3 clampedTarget = GameReferences.Instance.Player.transform.position + offsetFromPlayer;
+            Vector3 clampedTarget = GameReferences.GameReferencesInstance.Player.transform.position + offsetFromPlayer;
 
             return new Vector3(clampedTarget.x, clampedTarget.y, -10f);
         }
@@ -125,8 +125,8 @@ namespace Laois
             mouseWorldPos.z = 0f;
 
             // Clamp to max distance from player
-            Vector3 player2DPos = new Vector3(GameReferences.Instance.Player.transform.position.x, 
-                GameReferences.Instance.Player.transform.position.y, 0f);
+            Vector3 player2DPos = new Vector3(GameReferences.GameReferencesInstance.Player.transform.position.x, 
+                GameReferences.GameReferencesInstance.Player.transform.position.y, 0f);
 
             return new Vector3(mouseWorldPos.x, mouseWorldPos.y, -10f);
         }

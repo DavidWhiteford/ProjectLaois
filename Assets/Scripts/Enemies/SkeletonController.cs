@@ -18,8 +18,7 @@ public class SkeletonController : EnemyController
     float velXSmoothing;
     float accGroundedTime = .1f;
 
-    public HealthComponent healthComponent;
-    public MoneyController moneyComponent;
+    HealthComponent healthComponent;
 
     public Transform player;
 
@@ -29,9 +28,15 @@ public class SkeletonController : EnemyController
 
     public EnemyAttackComponent enemyAttackComponent;
    
+    Animator animator;
     // Update is called once per frame
     private void Start()
     {
+        animator = GetComponent<Animator>();
+        healthComponent = GetComponent<HealthComponent>();
+
+        healthComponent.OnDeathEventHandler += HealthComponent_OnDeathEventHandler;
+
         targetVelocityX = 6.0f;
         originalTargetVelocity = targetVelocityX;
 
@@ -53,6 +58,23 @@ public class SkeletonController : EnemyController
         }
 
         enemyAttackComponent = GetComponent<EnemyAttackComponent>();
+    }
+
+    private void OnDestroy()
+    {
+        healthComponent.OnDeathEventHandler -= HealthComponent_OnDeathEventHandler;
+    }
+
+    private void OnDisable()
+    {
+        healthComponent.OnDeathEventHandler -= HealthComponent_OnDeathEventHandler;
+    }
+
+    private void HealthComponent_OnDeathEventHandler(object sender, System.EventArgs e)
+    {
+        velocity = new Vector3(0, 0, 0);
+        animator.SetBool("IsAlive", false);
+        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezePosition;
     }
 
     public bool IsHittingWallLeft()
@@ -89,22 +111,8 @@ public class SkeletonController : EnemyController
         return false;
     }
 
-    void CheckSkeletonDead(Animator animator)
-    {
-        if (healthComponent)
-        {
-            if (!healthComponent.GetIsAlive())
-            {
-                velocity = new Vector3(0, 0, 0);
-                animator.SetBool("IsAlive", false);
-                GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezePosition;
-            }
-        }
-    }
-
     private void Update()
     {
-        Animator animator = GetComponent<Animator>();
         if (animator != null)
         {
             if (player != null)
@@ -156,8 +164,6 @@ public class SkeletonController : EnemyController
 
         MoveEnemy();
         JumpEnemy();
-
-        CheckSkeletonDead(animator);
     }
 
     void JumpEnemy()

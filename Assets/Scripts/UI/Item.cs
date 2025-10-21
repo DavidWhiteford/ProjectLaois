@@ -362,13 +362,13 @@ public class Item
         switch (itemType)
         {
             case GlobalHelpers.ItemType.SwordItem:
-                weaponStates = GlobalHelpers.RollWeaponStates(currentLevel, itemType);
+                weaponStates = GlobalHelpers.RollItemStates(currentLevel, itemType);
                 break;
             case GlobalHelpers.ItemType.legArmour:
                 armourStates = GlobalHelpers.RollArmourVal(currentLevel, itemType);
                 break;
             case GlobalHelpers.ItemType.BowItem:
-                weaponStates = GlobalHelpers.RollWeaponStates(currentLevel, itemType);
+                weaponStates = GlobalHelpers.RollItemStates(currentLevel, itemType);
                 break;
             case GlobalHelpers.ItemType.HelmetItem:
                 armourStates = GlobalHelpers.RollArmourVal(currentLevel, itemType);

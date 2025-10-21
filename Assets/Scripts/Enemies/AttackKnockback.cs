@@ -12,7 +12,7 @@ public class AttackKnockback : MonoBehaviour
 
     public MonoBehaviour MoveScript;
 
-    public string KnockbackAnimationTriggerString = "IsBeingKnockedBack";
+    string KnockbackAnimationTriggerString = "IsBeingKnockedBack";
     // Start is called before the first frame update
 
     private void Awake()
@@ -47,6 +47,13 @@ public class AttackKnockback : MonoBehaviour
         yield return new WaitForSeconds(dration);
 
         isBeingKnockedBacked = false;
+
+
+        HealthComponent healthComponent = GetComponent<HealthComponent>();
+        if(healthComponent)
+        {
+            healthComponent._canTakeDamage = true;
+        }
 
         if (animator != null && !string.IsNullOrEmpty(KnockbackAnimationTriggerString))
         {

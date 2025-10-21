@@ -102,20 +102,20 @@ public class BladeController : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            if (GameReferences.Instance.PlayerClass != null)
+            if (GameReferences.GameReferencesInstance.PlayerClass != null)
             {
-                SpriteRenderer playerSprite = GameReferences.Instance.PlayerClass.GetComponent<SpriteRenderer>();
-                GameReferences.Instance.PlayerClass.knockBackCount = GameReferences.Instance.PlayerClass.knockBackTime;
+                SpriteRenderer playerSprite = GameReferences.GameReferencesInstance.PlayerClass.GetComponent<SpriteRenderer>();
+                GameReferences.GameReferencesInstance.PlayerClass.knockBackCount = GameReferences.GameReferencesInstance.PlayerClass.knockBackTime;
                 if (collision.gameObject.transform.position.x <= transform.position.x)
                 {
-                    GameReferences.Instance.PlayerClass.knockBackFromRight = true;
+                    GameReferences.GameReferencesInstance.PlayerClass.knockBackFromRight = true;
                 }
                 if (collision.gameObject.transform.position.x >= transform.position.x)
                 {
-                    GameReferences.Instance.PlayerClass.knockBackFromRight = false;
+                    GameReferences.GameReferencesInstance.PlayerClass.knockBackFromRight = false;
                 }
 
-                GameReferences.Instance.PlayerClass.GetComponent<HealthComponent>().DoDamageToHealth(_healthDamage);
+                GameReferences.GameReferencesInstance.PlayerClass.GetComponent<HealthComponent>().DoDamageToHealth(_healthDamage);
             }
         }
     }

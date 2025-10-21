@@ -19,9 +19,9 @@ public class DeathUi : MonoBehaviour
         deathUiCurrencyText.text = "20G to ReSpawn";
         currentCurrency.text = "0";
 
-        if (GameReferences.Instance.PlayerClass != null)
+        if (GameReferences.GameReferencesInstance.PlayerClass != null)
         {
-            MoneyController moneyController = GameReferences.Instance.PlayerClass.GetComponent<MoneyController>();
+            MoneyController moneyController = GameReferences.GameReferencesInstance.PlayerClass.GetComponent<MoneyController>();
             if (moneyController != null)
             {
                 float playerMoney = moneyController.GetPlayerMoney();

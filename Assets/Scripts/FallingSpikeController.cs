@@ -22,13 +22,13 @@ public class FallingSpikeController : MonoBehaviour
         coolDownRate = 0.05f;
 
         fallRange = 4.0f;
-        Physics2D.IgnoreCollision(GameReferences.Instance.Player.GetComponent<BoxCollider2D>(), GetComponent<BoxCollider2D>());
+        Physics2D.IgnoreCollision(GameReferences.GameReferencesInstance.Player.GetComponent<BoxCollider2D>(), GetComponent<BoxCollider2D>());
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Vector2.Distance(GameReferences.Instance.transform.position, transform.position) < fallRange)
+        if (Vector2.Distance(GameReferences.GameReferencesInstance.transform.position, transform.position) < fallRange)
         {
             playerDetected = true;
         }

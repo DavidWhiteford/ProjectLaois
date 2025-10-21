@@ -42,7 +42,7 @@ TagManager:
   - Enemy
   - Carryable
   - Creatures
-  - 
+  - Decor
   - 
   - 
   - 
@@ -71,6 +71,9 @@ TagManager:
     locked: 0
   - name: Lights
     uniqueID: 4056070651
+    locked: 0
+  - name: Water
+    uniqueID: 2771272257
     locked: 0
   - name: GameObjects
     uniqueID: 1290320587

@@ -1,10 +1,33 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static GlobalHelpers;
 
 public class SlowFallTilemapTile : MonoBehaviour
 {
     Player player;
+
+    float slowFallRate = 1.5f;
+
+    [SerializeField] TerrainType terrainType;
+
+    private void Awake()
+    {
+        switch(terrainType)
+        {
+            case TerrainType.Lake:
+                slowFallRate = 1.5f;
+                break;
+            case TerrainType.Ocean:
+                slowFallRate = 1.5f;
+                break;
+            case TerrainType.Snow:
+                slowFallRate = 0.1f;
+                break;
+        
+        }
+    }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -14,7 +37,7 @@ public class SlowFallTilemapTile : MonoBehaviour
             
             if (player != null)
             {
-                player.AddToStatusEffect(new GlobalHelpers.SinkuingStatusEffectOnObject(0, 0.1f, false, GlobalHelpers.StatusEffects.Sinking),
+                player.AddToStatusEffect(new GlobalHelpers.SinkuingStatusEffectOnObject(0, 1.0f, false, GlobalHelpers.StatusEffects.Sinking),
                     GlobalHelpers.StatusEffects.Sinking);
             }
         }

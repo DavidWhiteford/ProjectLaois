@@ -41,7 +41,7 @@ public class AnimalController : MonoBehaviour
     {
         timeToLive = new TimeToLive(5.0f, 5.0f, false);
 
-        player = GameReferences.Instance.Player.transform;
+        player = GameReferences.GameReferencesInstance.Player.transform;
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 

@@ -15,7 +15,7 @@ namespace Laois
             EnemySimpleController enemySimpleController = animator.GetComponent<EnemySimpleController>();
             if (enemySimpleController != null && enemySimpleController.GetCanMove())
             {
-                Vector2 directionToPlayer = (GameReferences.Instance.Player.transform.position - animator.transform.position).normalized;
+                Vector2 directionToPlayer = (GameReferences.GameReferencesInstance.Player.transform.position - animator.transform.position).normalized;
                 rigidbody2D = animator.GetComponent<Rigidbody2D>();
                 if (rigidbody2D && !jumped)
                 {

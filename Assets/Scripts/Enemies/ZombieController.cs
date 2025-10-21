@@ -62,8 +62,29 @@ public class ZombieController : EnemyController
         rb = GetComponent<Rigidbody2D>();
       
         healthComponent = GetComponent<HealthComponent>();
+
+        healthComponent.OnDeathEventHandler += HealthComponent_OnDeathEventHandler;
         enemySimpleAnimationController = GetComponent<EnemySimpleAnimationController>();
         CalculateRaySpacing();
+    }
+
+    private void OnDestroy()
+    {
+        healthComponent.OnDeathEventHandler -= HealthComponent_OnDeathEventHandler;
+    }
+
+    private void OnDisable()
+    {
+        healthComponent.OnDeathEventHandler -= HealthComponent_OnDeathEventHandler;
+    }
+
+    private void HealthComponent_OnDeathEventHandler(object sender, System.EventArgs e)
+    {
+        Animator animator = GetComponent<Animator>();
+        if (animator)
+        {
+            animator.SetBool("IsAlive", false);
+        }
     }
 
     private void Update()
@@ -82,7 +103,6 @@ public class ZombieController : EnemyController
                 animator.SetBool("IsOnGround", false);
             }
         }
-        CheckZombieDead();
 
         if (_camera != null)
         {
@@ -150,21 +170,6 @@ public class ZombieController : EnemyController
         return false;
     }
 
-    void CheckZombieDead()
-    {
-        if (healthComponent)
-        {
-            if (!healthComponent.GetIsAlive())
-            {
-                Animator animator = GetComponent<Animator>();
-                if (animator)
-                {
-                    animator.SetBool("IsAlive", false);
-                }
-            }
-        }
-    }
-
     public void UpdateRaycastOrigins()
     {
         Bounds bounds = GetComponent<BoxCollider2D>().bounds;
@@ -194,5 +199,10 @@ public class ZombieController : EnemyController
             Debug.Log("Zombie Collision");
             isGrounded = true;
         }
+    }
+
+    void OnCollisionStay(Collision collision)
+    {
+        Debug.Log("After collision solve: " + rb.velocity);
     }
 }
